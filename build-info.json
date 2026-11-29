@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-29T21:47:58.379Z",
- "version": "va853c493",
+ "builtAt": "2026-11-29T21:56:01.953Z",
+ "version": "v88f22e75",
  "files": 752,
- "hash": "a853c49340376d1b11a39a5c9d693a247152f54e897af0a98aba8b311e3dbe58",
+ "hash": "d016a64272472768ddc198299c120f55a112ea7ecd5b4ef5077533902007c57e",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "ae7f2253af1d36ac5351be7cde5866753047f04c5d8466f62a907d7f40493081",
@@ -721,7 +721,7 @@
   "services/uslugi-8.html": "15f77f705ba7f96788f50ac917c05a44c53281a11331d07f8636ad86c62ce1a3",
   "services/uslugi-9.html": "bd148b087caaeca26fea7a4c1f26afef085271377d88403e0941bf3c32c0a1ba",
   "sitemap.xml": "60e2fb225da3c13845a0ef90a337c6efb11c171557d3be9a57996670bcfd20e7",
-  "sw.js": "f96d31b04b84df33eecc66e23fb4ea5d3173476fc1125d4f91ab8ce08c7830ac",
+  "sw.js": "392eee5f8877b2ede8ebb144bc38fc30b696dfbff0f7fcfdf3abfa63c3b303f1",
   "worker/.wrangler/cache/wrangler-account.json": "b5a4fb3f9526fc6327e1cbeaed45c5291756d6ee9cf8974c0f098105eaf2aeb0",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
@@ -758,5 +758,5 @@
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "3b5f2dee6706e71ade977965b106694f82a56a25d30ce0626a07ed3a2be54da2"
+ "signature": "50da397acbcbbccba02482c730757966b027201be4f3210d9305682d6884fe46"
 }
