@@ -8,6 +8,7 @@ import { updateYandexReviews } from './reviews.js';
 import { setObjectPrice, removeObjectFromCatalog, loadCatalog, ghGet, ghPut, ghDelete, textToBase64, base64ToText } from './github.js';
 import { saveObjectPage, pingIndexNow } from './objectrender.js';
 import { assignLead, staffName, staffList, reportData, logAction } from './team.js';
+import { approveAction } from './adminObjects.js';
 import { touchBotUser, botStatsText, botUsersLine } from './botstats.js';
 import { metrikaSummary } from './remind.js';
 
@@ -234,6 +235,43 @@ export async function handleTelegram(request, env) {
         }
       } catch (e) {
         await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id, text: 'Не получилось', show_alert: true });
+      }
+      return new Response('ok');
+    }
+
+    /* ✅ Подтверждение опасного действия из админки: apr:<id>:ok|no */
+    if (d.indexOf('apr:') === 0) {
+      const mApr = /^apr:([a-z0-9]+):(ok|no)$/.exec(d);
+      const fromA = update.callback_query.from || {};
+      const nm = (await staffName(env, fromA.id)) ||
+        [fromA.first_name, fromA.last_name].filter(Boolean).join(' ') || fromA.username || 'владелец';
+      await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id });
+      if (!mApr) return new Response('ok');
+
+      const res = await approveAction(env, mApr[1], mApr[2] === 'ok', { id: String(fromA.id), name: nm });
+      let text;
+      if (!res.ok) {
+        text = res.error === 'expired'
+          ? '⌛ <b>Запрос истёк</b>\nПовторите удаление в админке.'
+          : 'Запрос уже обработан.';
+      } else if (res.status === 'rejected') {
+        text = '❌ <b>Удаление отменено</b>';
+      } else if (res.status === 'done') {
+        text = '✅ <b>Удалено</b>\n' + esc(String((res.result && res.result.title) || '')) +
+          '\nВ каталоге осталось: ' + String((res.result && res.result.left) || '—') +
+          '\n\nСайт обновится в течение 1–2 минут.';
+      } else {
+        text = '⚠️ <b>Ошибка</b>\n' + esc(String(res.error || 'неизвестно'));
+      }
+
+      const msgA = update.callback_query.message;
+      if (msgA) {
+        await tgApi(env, 'editMessageText', {
+          chat_id: msgA.chat.id, message_id: msgA.message_id,
+          text: text, parse_mode: 'HTML', disable_web_page_preview: true
+        });
+      } else {
+        await tgSend(env, fromA.id, text, MAIN_KB);
       }
       return new Response('ok');
     }

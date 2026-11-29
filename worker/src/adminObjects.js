@@ -13,6 +13,90 @@ const num = (v, def) => {
   return isFinite(n) ? n : def;
 };
 
+/* ---------- подтверждение опасных действий через Telegram ---------- */
+export async function createApproval(env, kind, payload, actor) {
+  const id = Math.random().toString(16).slice(2, 10);
+  const req = { kind: kind, payload: payload, ts: Date.now(), status: 'pending', by: (actor && actor.name) || 'админка' };
+  await env.KV.put('approve:' + id, JSON.stringify(req), { expirationTtl: 600 });
+
+  const label = kind === 'object.remove'
+    ? '🗑 Снять объект №' + payload.id + ' с публикации'
+    : '🗑 Удалить фото у объекта №' + (payload.id || '');
+
+  try {
+    const { tgNotify } = await import('./lib.js');
+    await tgNotify(env,
+      '<b>Требуется подтверждение</b>\n\n' + label + '\n' +
+      'Запросил: ' + String(req.by) + '\n\n' +
+      '<i>Нажмите кнопку — действие выполнится и в админке обновится список.</i>',
+      { inline_keyboard: [[
+        { text: '✅ Подтвердить', callback_data: 'apr:' + id + ':ok' },
+        { text: '❌ Отмена', callback_data: 'apr:' + id + ':no' }
+      ]] }
+    );
+  } catch (e) { /* нет связи с Telegram — запрос всё равно в KV */ }
+
+  return { id: id };
+}
+
+export async function approveAction(env, id, ok, actor) {
+  const raw = await env.KV.get('approve:' + id);
+  if (!raw) return { ok: false, error: 'expired' };
+
+  let req = null;
+  try { req = JSON.parse(raw); } catch (e) { return { ok: false, error: 'bad' }; }
+  if (req.status !== 'pending') return { ok: false, error: 'used', status: req.status };
+
+  if (!ok) {
+    req.status = 'rejected';
+    req.by = (actor && actor.name) || req.by;
+    await env.KV.put('approve:' + id, JSON.stringify(req), { expirationTtl: 600 });
+    return { ok: true, status: 'rejected' };
+  }
+
+  try {
+    if (req.kind === 'object.remove') {
+      req.result = await doObjectRemove(env, req.payload.id);
+      req.status = 'done';
+    } else {
+      req.status = 'error';
+      req.error = 'unknown kind';
+    }
+  } catch (e) {
+    req.status = 'error';
+    req.error = String((e && e.message) || e);
+  }
+  req.by = (actor && actor.name) || req.by;
+  await env.KV.put('approve:' + id, JSON.stringify(req), { expirationTtl: 600 });
+  return { ok: true, status: req.status, result: req.result || null, error: req.error || null };
+}
+
+export async function adminConfirmStatus(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  const id = clean(new URL(request.url).searchParams.get('id'), 40);
+  if (!id) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const raw = await env.KV.get('approve:' + id);
+  if (!raw) return json({ ok: true, status: 'expired' }, 200, corsHeaders(request, env));
+
+  let req = null;
+  try { req = JSON.parse(raw); } catch (e) { req = { status: 'bad' }; }
+  return json({ ok: true, status: req.status, result: req.result || null, error: req.error || null }, 200, corsHeaders(request, env));
+}
+
+/* Само удаление объекта (используется и при подтверждении) */
+export async function doObjectRemove(env, id) {
+  const numId = Number(id);
+  const r = await removeObjectFromCatalog(env, numId);
+  try {
+    const f = await ghGet(env, 'objects/' + numId + '.html');
+    if (f) await ghDelete(env, 'objects/' + numId + '.html', 'Админка: объект #' + numId + ' снят', f.sha);
+  } catch (e) { /* страницы может не быть */ }
+  try { await pingIndexNow(['https://dom-mc.ru/catalog.html']); } catch (e) {}
+  await logAction(env, { id: 'admin', name: 'админка' }, 'object.remove', 'object:' + numId, { title: r.title });
+  return { id: numId, title: r.title, left: r.left };
+}
+
 /* ---------- объекты ---------- */
 export async function adminObjectsList(request, env, requireAdmin) {
   if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
@@ -89,15 +173,9 @@ export async function adminObjectRemove(request, env, requireAdmin) {
   const id = Number(body && body.id);
   if (!id) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
 
-  const r = await removeObjectFromCatalog(env, id);
-  try {
-    const f = await ghGet(env, 'objects/' + id + '.html');
-    if (f) await ghDelete(env, 'objects/' + id + '.html', 'Админка: объект #' + id + ' снят', f.sha);
-  } catch (e) { /* страницы может не быть */ }
-  try { await pingIndexNow(['https://dom-mc.ru/catalog.html']); } catch (e) {}
-
-  await logAction(env, { id: 'admin', name: 'админка' }, 'object.remove', 'object:' + id, { title: r.title });
-  return json({ ok: true, id: id, title: r.title, left: r.left }, 200, corsHeaders(request, env));
+  // удаление выполняется только после подтверждения в Telegram
+  const ap = await createApproval(env, 'object.remove', { id: id }, { id: 'admin', name: 'админка' });
+  return json({ ok: true, needs_confirm: true, id: ap.id }, 202, corsHeaders(request, env));
 }
 
 /* ---------- блог ---------- */
