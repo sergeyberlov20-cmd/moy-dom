@@ -2,7 +2,7 @@ import { json, clean, corsHeaders, randomHex, ipHash, rateLimited, readJson, tgS
 import { metrikaSummary } from './remind.js';
 import { logAction } from './team.js';
 
-const SESSION_TTL = 60 * 60 * 24 * 14; // 14 дней
+const SESSION_TTL = 60 * 60 * 24 * 30; // 30 дней
 const MAX_CODE_TRIES = 10;             // попыток ввода кода на IP за 15 минут
 const CODE_TTL = 180;                  // код живёт 3 минуты
 
