@@ -14,7 +14,7 @@ import {
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin
 } from './admin.js';
 import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
-import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave } from './adminObjects.js';
+import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto } from './adminObjects.js';
 
 const RT = [
   ['/api/status', 'GET', async (request, env) => json({
@@ -78,7 +78,9 @@ const RT = [
   ['/api/admin/object/save', 'POST', (r, e) => adminObjectSave(r, e, requireAdmin)],
   ['/api/admin/object/remove', 'POST', (r, e) => adminObjectRemove(r, e, requireAdmin)],
   ['/api/admin/blog', 'GET', (r, e) => adminBlogList(r, e, requireAdmin)],
-  ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireAdmin)]
+  ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireAdmin)],
+  ['/api/admin/upload', 'POST', (r, e) => adminUpload(r, e, requireAdmin)],
+  ['/api/admin/object/photo', 'POST', (r, e) => adminObjectPhoto(r, e, requireAdmin)]
 ];
 
 export default {
@@ -90,8 +92,9 @@ export default {
 
     /* Общая защита админских ручек: размер тела и Origin для изменяющих запросов */
     if (path.indexOf('/api/admin/') === 0) {
+      const limit = path === '/api/admin/upload' ? 5 * 1024 * 1024 : 300 * 1024;
       const len = Number(request.headers.get('Content-Length') || 0);
-      if (len > 300 * 1024) return json({ ok: false, error: 'too_large' }, 413);
+      if (len > limit) return json({ ok: false, error: 'too_large' }, 413);
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         const origin = request.headers.get('Origin') || '';
         const list = String(env.SITE_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);

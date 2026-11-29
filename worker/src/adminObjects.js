@@ -31,7 +31,7 @@ export async function adminObjectsList(request, env, requireAdmin) {
       address: o.address || '',
       phone: o.phone || '',
       description: o.description || '',
-      images: (o.images || []).length,
+      images: o.images || [],
       image: o.image || ''
     }));
     return json({ ok: true, total: items.length, objects: items }, 200, corsHeaders(request, env));
@@ -211,4 +211,81 @@ export async function adminBlogSave(request, env, requireAdmin) {
 
   await logAction(env, { id: 'admin', name: 'админка' }, 'blog.save', 'blog:' + href, { title: title, date: date });
   return json({ ok: true, href: href }, 200, corsHeaders(request, env));
+}
+
+/* ---------- загрузка фото ---------- */
+const UPLOAD_DIR = 'images/uploads';
+
+export async function adminUpload(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  if (!body) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const b64 = String(body.data || '').replace(/^data:image\/[a-z+]+;base64,/i, '');
+  if (!b64) return json({ ok: false, error: 'no_data' }, 400, corsHeaders(request, env));
+
+  const bytes = Math.floor(b64.length * 3 / 4);
+  if (bytes > 900 * 1024) return json({ ok: false, error: 'too_large', kb: Math.round(bytes / 1024) }, 413, corsHeaders(request, env));
+
+  const base = clean(body.name, 60).replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9_-]/gi, '') || 'photo';
+  const pathU = UPLOAD_DIR + '/' + base + '-' + Date.now().toString(36) + '.webp';
+
+  await ghPut(env, pathU, b64, 'Админка: фото ' + pathU);
+  await logAction(env, { id: 'admin', name: 'админка' }, 'media.upload', pathU, { kb: Math.round(bytes / 1024) });
+
+  return json({ ok: true, path: pathU, url: 'https://dom-mc.ru/' + pathU, kb: Math.round(bytes / 1024) }, 200, corsHeaders(request, env));
+}
+
+/* ---------- фото объекта: add | main | remove | delete ---------- */
+export async function adminObjectPhoto(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const id = Number(body && body.id);
+  const path0 = clean(body && body.path, 200);
+  const action = clean(body && body.action, 20) || 'add';
+  if (!id || !path0) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+  if (['add', 'main', 'remove', 'delete'].indexOf(action) < 0) {
+    return json({ ok: false, error: 'action' }, 400, corsHeaders(request, env));
+  }
+
+  const file = await ghGet(env, DATA);
+  if (!file) return json({ ok: false, error: 'no_data' }, 500, corsHeaders(request, env));
+
+  const js = JSON.parse(base64ToText(file.content));
+  const list = Array.isArray(js) ? js : js.objects;
+  const i = list.findIndex((o) => Number(o.id) === id);
+  if (i < 0) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
+
+  const o = list[i];
+  let images = Array.isArray(o.images) ? o.images.slice() : [];
+
+  if (action === 'add') {
+    if (images.indexOf(path0) < 0) images.push(path0);
+    if (!o.image) o.image = path0;
+  } else if (action === 'main') {
+    images = [path0].concat(images.filter((x) => x !== path0));
+    o.image = path0;
+  } else {
+    images = images.filter((x) => x !== path0);
+    if (o.image === path0) o.image = images[0] || '';
+  }
+  o.images = images;
+
+  await ghPut(env, DATA, textToBase64(JSON.stringify(js, null, 2) + '\n'),
+    'Админка: фото объекта #' + id + ' (' + action + ')', file.sha);
+
+  try { await saveObjectPage(env, o, list, 'Админка: фото объекта #' + id); } catch (e) { /* обновится при следующей правке */ }
+  try { await pingIndexNow(['https://dom-mc.ru/objects/' + id + '.html']); } catch (e) {}
+
+  if (action === 'delete') {
+    try {
+      const f = await ghGet(env, path0);
+      if (f) await ghDelete(env, path0, 'Админка: удалено фото ' + path0, f.sha);
+    } catch (e) { /* файла может не быть */ }
+  }
+
+  await logAction(env, { id: 'admin', name: 'админка' }, 'object.photo', 'object:' + id, { action: action, path: path0 });
+  return json({ ok: true, id: id, image: o.image, images: images }, 200, corsHeaders(request, env));
 }
