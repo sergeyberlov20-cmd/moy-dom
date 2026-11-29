@@ -801,6 +801,22 @@ export async function handleTelegram(request, env) {
     return new Response('ok');
   }
 
+  /* 🔐 Закрыть все сессии админки */
+  if (cmd === '/logoutall') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Доступно только владельцу.'); return new Response('ok'); }
+    try {
+      const cur = Number(await env.KV.get('auth:epoch').catch(() => 0)) || 1;
+      await env.KV.put('auth:epoch', String(cur + 1));
+      await logAction(env, { id: String(fromId), name: 'бот' }, 'auth.logout_all', 'sessions', {});
+      await tgSend(env, msg.chat.id,
+        '🔐 <b>Все сессии админки закрыты</b>\n\nСтарые токены больше не работают.\n' +
+        'Для входа откройте dom-mc.ru/admin/ и получите новый код.', MAIN_KB);
+    } catch (e) {
+      await tgSend(env, msg.chat.id, '⚠️ Не получилось: ' + esc(String((e && e.message) || e)), MAIN_KB);
+    }
+    return new Response('ok');
+  }
+
   if (cmd === '/pause' || String(msg.text || '').trim() === '⏸ Пауза') {
     if (!isAdmin(env, fromId)) {
       await tgSend(env, msg.chat.id, '⛔ Пауза доступна только владельцу.');

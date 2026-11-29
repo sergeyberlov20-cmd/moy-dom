@@ -1,7 +1,25 @@
 import { json, clean, corsHeaders, randomHex, ipHash, rateLimited, readJson, tgSend, allAdminIds, STATUSES } from './lib.js';
 import { metrikaSummary } from './remind.js';
+import { logAction } from './team.js';
 
-const SESSION_TTL = 60 * 60 * 24 * 30; // 30 дней
+const SESSION_TTL = 60 * 60 * 24 * 14; // 14 дней
+const MAX_CODE_TRIES = 10;             // попыток ввода кода на IP за 15 минут
+const CODE_TTL = 180;                  // код живёт 3 минуты
+
+/* «Эпоха» сессий: увеличиваем — все выданные токены становятся недействительными */
+async function epoch(env) {
+  try { return Number(await env.KV.get('auth:epoch')) || 1; } catch (e) { return 1; }
+}
+
+export async function adminLogoutAll(request, env) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  const cur = await epoch(env);
+  try { await env.KV.put('auth:epoch', String(cur + 1)); } catch (e) {
+    return json({ ok: false, error: 'kv' }, 500, corsHeaders(request, env));
+  }
+  await logAction(env, { id: 'admin', name: 'админка' }, 'auth.logout_all', 'sessions', { epoch: cur + 1 });
+  return json({ ok: true }, 200, corsHeaders(request, env));
+}
 
 /* ---------- вход по одноразовому коду из бота ---------- */
 export async function adminLogin(request, env) {
@@ -9,33 +27,75 @@ export async function adminLogin(request, env) {
   if (await rateLimited(env, 'login:' + iph, 30)) {
     return json({ ok: false, error: 'too_many' }, 429, corsHeaders(request, env));
   }
+  // не больше 10 запросов кода в час с одного IP
+  const hk = 'cnt:loginH:' + iph;
+  const hc = Number(await env.KV.get(hk).catch(() => 0)) || 0;
+  if (hc >= 10) return json({ ok: false, error: 'too_many' }, 429, corsHeaders(request, env));
+  try { await env.KV.put(hk, String(hc + 1), { expirationTtl: 3600 }); } catch (e) {}
+
   const admins = await allAdminIds(env);
   if (!admins.length || !env.BOT_TOKEN) {
     return json({ ok: false, error: 'not_configured' }, 503, corsHeaders(request, env));
   }
 
   const code = String(Math.floor(100000 + Math.random() * 900000));
-  await env.KV.put('otp:' + code, '1', { expirationTtl: 300 });
+  // код привязан к IP и живёт 3 минуты
+  await env.KV.put('otp:' + code, JSON.stringify({ ip: iph, ts: Date.now() }), { expirationTtl: CODE_TTL });
 
   let sent = 0;
   for (const a of admins) {
-    const r = await tgSend(env, a, '🔐 <b>Код входа в панель заявок</b>\n<code>' + code + '</code>\n\nДействует 5 минут. Если это не вы — игнорируйте.');
+    const r = await tgSend(env, a, '🔐 <b>Код входа в админку</b>\n<code>' + code + '</code>\n\nДействует 3 минуты, только с того же интернета. Если это не вы — игнорируйте.');
     if (r && r.ok) sent++;
   }
+  await logAction(env, { id: 'system', name: 'вход' }, 'auth.code', 'otp', { ip: iph, sent: sent });
   return json({ ok: true, sent: sent }, 200, corsHeaders(request, env));
 }
 
 export async function adminVerify(request, env) {
+  const iph = await ipHash(request);
+
+  // защита от подбора: не больше 10 неверных попыток за 15 минут
+  const failKey = 'cnt:otpFail:' + iph;
+  const fails = Number(await env.KV.get(failKey).catch(() => 0)) || 0;
+  if (fails >= MAX_CODE_TRIES) {
+    return json({ ok: false, error: 'too_many' }, 429, corsHeaders(request, env));
+  }
+
   const body = await readJson(request);
   const code = body && clean(body.code, 12);
-  if (!code) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+  if (!code || !/^\d{6}$/.test(code)) {
+    return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+  }
 
-  const found = await env.KV.get('otp:' + code);
-  if (!found) return json({ ok: false, error: 'code' }, 401, corsHeaders(request, env));
+  const raw = await env.KV.get('otp:' + code);
+  if (!raw) {
+    try { await env.KV.put(failKey, String(fails + 1), { expirationTtl: 900 }); } catch (e) {}
+    await logAction(env, { id: 'system', name: 'вход' }, 'auth.fail', 'otp', { ip: iph });
+    return json({ ok: false, error: 'code' }, 401, corsHeaders(request, env));
+  }
+
+  let meta = null;
+  try { meta = JSON.parse(raw); } catch (e) { meta = null; }
+
+  // код должен использоваться с того же IP, где запрошен
+  if (meta && meta.ip && meta.ip !== iph) {
+    try { await env.KV.put(failKey, String(fails + 1), { expirationTtl: 900 }); } catch (e) {}
+    await logAction(env, { id: 'system', name: 'вход' }, 'auth.ip_mismatch', 'otp', { ip: iph });
+    return json({ ok: false, error: 'code' }, 401, corsHeaders(request, env));
+  }
 
   await env.KV.delete('otp:' + code);
+  try { await env.KV.delete(failKey); } catch (e) {}
+
   const token = randomHex(24);
-  await env.KV.put('sess:' + token, new Date().toISOString(), { expirationTtl: SESSION_TTL });
+  const sess = {
+    ts: Date.now(),
+    ip: iph,
+    ua: String(request.headers.get('User-Agent') || '').slice(0, 120),
+    epoch: await epoch(env)
+  };
+  await env.KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESSION_TTL });
+  await logAction(env, { id: 'system', name: 'вход' }, 'auth.login', 'session', { ip: iph });
   return json({ ok: true, token: token }, 200, corsHeaders(request, env));
 }
 
@@ -43,7 +103,25 @@ export async function requireAdmin(request, env) {
   const h = request.headers.get('Authorization') || '';
   const m = h.match(/^Bearer\s+([a-f0-9]{16,64})$/i);
   if (!m) return false;
-  return !!(await env.KV.get('sess:' + m[1]));
+
+  // мутации принимаем только со «своего» Origin (защита от сторонних страниц)
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const origin = request.headers.get('Origin') || '';
+    const list = String(env.SITE_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (origin && list.length && list.indexOf(origin) < 0) return false;
+  }
+
+  const raw = await env.KV.get('sess:' + m[1]);
+  if (!raw) return false;
+
+  let s = null;
+  try { s = JSON.parse(raw); } catch (e) { s = null; }
+  if (!s || typeof s !== 'object') return false; // сессии без метаданных не принимаем
+
+  const cur = await epoch(env);
+  if (Number(s.epoch || 1) !== cur) return false; // «выйти везде» обнулил сессии
+
+  return true;
 }
 
 export async function adminLogout(request, env) {

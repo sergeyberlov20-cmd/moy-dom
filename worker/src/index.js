@@ -10,7 +10,7 @@ import { handleSiteReview, handleSiteReviewsGet } from './siteReviews.js';
 import { redeemInviteForPanel } from './invite.js';
 import { ghDiag } from './diag.js';
 import {
-  adminLogin, adminVerify, adminLogout, adminMe,
+  adminLogin, adminVerify, adminLogout, adminLogoutAll, adminMe,
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin
 } from './admin.js';
 import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
@@ -62,6 +62,7 @@ const RT = [
   ['/api/admin/login', 'POST', adminLogin],
   ['/api/admin/verify', 'POST', adminVerify],
   ['/api/admin/logout', 'POST', adminLogout],
+  ['/api/admin/logout-all', 'POST', adminLogoutAll],
   ['/api/admin/me', 'GET', adminMe],
   ['/api/admin/leads', 'GET', adminLeads],
   ['/api/admin/lead', 'POST', adminUpdateLead],
@@ -86,6 +87,20 @@ export default {
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'OPTIONS') return corsPreflight(request, env);
+
+    /* Общая защита админских ручек: размер тела и Origin для изменяющих запросов */
+    if (path.indexOf('/api/admin/') === 0) {
+      const len = Number(request.headers.get('Content-Length') || 0);
+      if (len > 300 * 1024) return json({ ok: false, error: 'too_large' }, 413);
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        const origin = request.headers.get('Origin') || '';
+        const list = String(env.SITE_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
+        if (origin && list.length && list.indexOf(origin) < 0) {
+          return json({ ok: false, error: 'origin' }, 403);
+        }
+      }
+    }
+
     if (path === '/') return json({ ok: true, service: 'moydom-leads', v: 1 });
 
     for (const [route, method, handler] of RT) {
