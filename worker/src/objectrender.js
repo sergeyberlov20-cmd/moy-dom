@@ -38,7 +38,7 @@ function mortgage(o) {
 function mapBlock(o) {
   const lat = Math.round((Number(o.lat) || 47.095) * 1000) / 1000;
   const lon = Math.round((Number(o.lon) || 37.548) * 1000) / 1000;
-  return '<div class="obj-map" data-map data-lat="' + lat + '" data-lon="' + lon + '" data-zoom="17" data-title="' + esc(o.title || '') + '"><iframe src="https://yandex.ru/map-widget/v1/?ll=' + lon + '%2C' + lat + '&z=17&pt=' + lon + '%2C' + lat + '%2Cpm2rdm" loading="lazy" title="Расположение объекта" allowfullscreen></iframe></div>';
+  return '<div class="obj-map" data-map data-lat="' + lat + '" data-lon="' + lon + '" data-zoom="' + (Number(o.mapZoom) || 16) + '" data-title="' + esc(o.title || '') + '"><iframe src="https://yandex.ru/map-widget/v1/?text=' + encodeURIComponent(o.mapQuery || ('Мариуполь, ' + String(o.address || ''))) + '&z=' + (Number(o.mapZoom) || 16) + '&l=map" loading="lazy" title="Расположение объекта" allowfullscreen></iframe></div>';
 }
 
 function favButton(o) {
