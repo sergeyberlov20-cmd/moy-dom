@@ -1,16 +1,19 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-29T16:19:24.247Z",
- "version": "v2615bc0d",
- "files": 1565,
- "hash": "feb9a168681e91c9613f375ed304c5cb094e95e11e7eb0401b4e7883f3acf28f",
+ "builtAt": "2026-11-29T16:21:04.229Z",
+ "version": "v77272e15",
+ "files": 1568,
+ "hash": "e084de2970f95db9a945d5a6bb6962b446cb3baaf842a26f97ac0a1b7c8c6b82",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0135563a40f3717806fddb3f047366d62594a2cd7a9773d3d7b241ce82274404",
   "9f2a7c1e5b8d4a6c3e0f1b2a3c4d5e6f.txt": "27c93cf364dd15195ca1eea17aaacd34dd61227e188ffa3eb0bece28ad4a0efd",
   "about.html": "42c3185549916bc52493d09e782e087c4a9b8bf123d0785abd2532efebbe8e83",
   "admin/app.js": "b93ebe46103446b567d31646d72a58ff86a7b815556673975ad2f3c55dec69cb",
+  "admin/config.yml": "33941f0c89d066c010d2dc0fc3fd56b6d74976d601ade541607dbb91c2812116",
   "admin/index.html": "1d39fb7b3d42d6e1b1a0ad9e9d37e4b350ef2dd5ca5b3d4ef0325bb854a891e5",
+  "admin/join.html": "9a6c8f4b54cec17d81782ffaed4439a30e9fbde5bcc9e692db15b6121e18113e",
+  "admin/leads.html": "86a35c5f3e764f53356b07611811ed9251d0d6567be81811791b4cd1418dfb85",
   "blog/blog-kompensacionnye-kvartiry.html": "d93a41311391270ed7ed042dd8799a5c635798caed62d1c4798a702104c0ddcd",
   "blog/blog-nasledstvo.html": "5525d18fe5e8908a50e4c12f2042de4424a3c7fa9845e2fe9d33aec21556871f",
   "blog/blog-ocenka-kvartiry.html": "edff5371c39700213526b2f28e8addc9e247674dfb1c7bbefba85c55bd023a69",
@@ -1451,7 +1454,7 @@
   "js/reviews.js": "9eb60c3b56255afebc017bde67b644718c214ea177471523fc381cafb98d8d31",
   "js/site-reviews.js": "43a6d8665a004c8c61abd80ba845cba03f9f263924ead5311de11adacdf1a795",
   "js/slider.js": "c38dc99c0561bca83e1d661e3f8f53943c03187a581c11e219c06153cd1c9167",
-  "js/sw.js": "4216906fae9c9dc622a3b3e45bce0b94e886d266c44071060ad50a4f12d8c2b5",
+  "js/sw.js": "43c54bd7bf19ab4abe2e238a29475111733ec173ccf27d87129fb5c945f69caf",
   "manifest.json": "12263af58a571e969fb57509b1b2119cc99dfa890ccddac728a7e72bd79fac1d",
   "object.html": "d7f80054e6b30078a9ac389aebf3024a2a718a6854057604c30d340589b8c0db",
   "objects/1.html": "ba64e3b327d24dba09d3456dcee7f37e73f6c29ef0dd336efc97f51be76c4a2d",
@@ -1571,5 +1574,5 @@
   "worker/wrangler.toml": "91b89ae6deb927799856dc4736981ba69de5eeb63af9798799bb7ce9b92d677b",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "82e6f3a3dea1e77d18cbec5bd0a6c19cd364e44825a180c4c5475b628622dfb7"
+ "signature": "9db519352e0aa25444afe49a753af0d21d38436c58cab943c78f8a9377116f60"
 }
