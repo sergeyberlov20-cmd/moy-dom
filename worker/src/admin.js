@@ -39,7 +39,7 @@ export async function adminVerify(request, env) {
   return json({ ok: true, token: token }, 200, corsHeaders(request, env));
 }
 
-async function requireAdmin(request, env) {
+export async function requireAdmin(request, env) {
   const h = request.headers.get('Authorization') || '';
   const m = h.match(/^Bearer\s+([a-f0-9]{16,64})$/i);
   if (!m) return false;
@@ -68,7 +68,7 @@ export async function adminLeads(request, env) {
 
   const useFilter = STATUSES.includes(status);
   const stmt = env.DB.prepare(
-    'SELECT id, created_at, name, phone, message, page, referrer, utm, status, note FROM leads' +
+    'SELECT id, created_at, name, phone, message, page, referrer, utm, status, note, owner_id, owner_name, taken_at FROM leads' +
     (useFilter ? ' WHERE status = ?' : '') + ' ORDER BY id DESC LIMIT ?'
   );
   const rows = useFilter ? await stmt.bind(status, limit).all() : await stmt.bind(limit).all();

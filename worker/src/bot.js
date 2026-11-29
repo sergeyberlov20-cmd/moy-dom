@@ -1,12 +1,13 @@
-import { json, esc, tgApi, tgSend, tgNotify, tgTrack, tgPurge, isAdmin, isMaintenance, adminIds, allAdminIds, extraAdminIds, isAllowedAdmin, setExtraAdmins, STATUSES, MAIN_KB, NAV_KB, isDialogCommand, isBotPaused, setBotPaused, botPausedInfo } from './lib.js';
+import { json, esc, tgApi, tgSend, tgSendDocument, tgNotify, tgTrack, tgPurge, isAdmin, isMaintenance, adminIds, allAdminIds, extraAdminIds, isAllowedAdmin, setExtraAdmins, STATUSES, MAIN_KB, NAV_KB, isDialogCommand, isBotPaused, setBotPaused, botPausedInfo } from './lib.js';
 import { startAdd, handleAddCallback, handleAddMessage, dropState } from './add.js';
 import { startPost, handlePostCallback, isPosting, dropPostState } from './post.js';
 import { handlePostMessage } from './post_steps.js';
 import { handleSiteReviewCallback, siteReviewsPending } from './siteReviews.js';
 import { createInvite, acceptInvite } from './invite.js';
 import { updateYandexReviews } from './reviews.js';
-import { setObjectPrice, removeObjectFromCatalog, loadCatalog, ghGet, ghDelete } from './github.js';
+import { setObjectPrice, removeObjectFromCatalog, loadCatalog, ghGet, ghPut, ghDelete, textToBase64, base64ToText } from './github.js';
 import { saveObjectPage, pingIndexNow } from './objectrender.js';
+import { assignLead, staffName, staffList, reportData, logAction } from './team.js';
 import { touchBotUser, botStatsText, botUsersLine } from './botstats.js';
 import { metrikaSummary } from './remind.js';
 
@@ -20,6 +21,9 @@ const GREETING =
   '/add — новый объект, /post — пост в блог,\n' +
   '/done 12 — закрыть заявку, /del 12 — удалить заявку, /id — ваш Telegram ID,\n' +
   '/price 52 4300000 — новая цена, /sold 52 — снять объект,\n' +
+  '/edit 52 — правка цены/заголовка/описания объекта,\n' +
+  '/report week — отчёт по заявкам и сотрудникам,\n' +
+  '/staff — сотрудники и их заявки, /backup — копия базы файлом,\n' +
   '/invite — ссылка-приглашение (только у вас),\n' +
   '/botstats — кто пользуется ботом (только у вас),\n' +
   '/reviews — обновить отзывы с Яндекс.Карт (только у вас),\n' +
@@ -41,6 +45,7 @@ function leadCardText(r, maxLen) {
   return '📄 <b>№' + r.id + '</b> · ' + (STATUS_RU[r.status] || r.status) + '\n' +
     '👤 ' + esc(r.name || '—') + ' · <a href="tel:' + esc(String(r.phone).replace(/[^\d+]/g, '')) + '">' + esc(r.phone) + '</a>' +
     (r.message ? '\n💬 ' + esc(String(r.message).slice(0, lim)) : '') +
+    (r.owner_name ? '\n🙋 Ответственный: ' + esc(r.owner_name) : '') +
     '\n🕒 ' + esc(r.created_at) + ' UTC' + (r.page ? ' · ' + esc(String(r.page).slice(0, 40)) : '');
 }
 
@@ -206,6 +211,50 @@ export async function handleTelegram(request, env) {
     if (d.indexOf('post:') === 0) return await handlePostCallback(env, update.callback_query);
     if (d.indexOf('srv:') === 0) return await handleSiteReviewCallback(env, update.callback_query);
 
+    /* 🙋 Взять заявку в работу */
+    if (d.indexOf('take:') === 0) {
+      const leadId = Number(d.split(':')[1]);
+      const from = update.callback_query.from || {};
+      const nm = (await staffName(env, from.id)) ||
+        [from.first_name, from.last_name].filter(Boolean).join(' ') || from.username || 'Сотрудник';
+      try {
+        await assignLead(env, leadId, from.id, nm, { id: String(from.id), name: nm });
+        await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id, text: 'Взял: ' + nm });
+        const m0 = update.callback_query.message;
+        if (m0) {
+          const base = String(m0.text || '').replace(/\n🙋 <b>Ответственный:<\/b>.*$/m, '');
+          await tgApi(env, 'editMessageText', {
+            chat_id: m0.chat.id,
+            message_id: m0.message_id,
+            text: base + '\n🙋 <b>Ответственный:</b> ' + esc(nm),
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+            reply_markup: m0.reply_markup || undefined
+          });
+        }
+      } catch (e) {
+        await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id, text: 'Не получилось', show_alert: true });
+      }
+      return new Response('ok');
+    }
+
+    /* ✏️ Редактирование объекта: edit:<id>:<field> */
+    if (d.indexOf('edit:') === 0) {
+      const m1 = /^edit:(\d+):(price|title|desc)$/.exec(d);
+      await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id });
+      if (m1 && update.callback_query.message) {
+        const objId = Number(m1[1]);
+        const field = m1[2];
+        await env.KV.put('editstate:' + cbFrom, JSON.stringify({ id: objId, field: field }), { expirationTtl: 900 });
+        const label = field === 'price' ? 'новую цену числом (например 4500000)'
+          : field === 'title' ? 'новый заголовок'
+            : 'новое описание (одним сообщением)';
+        await tgSend(env, update.callback_query.message.chat.id,
+          '✏️ Объект <b>№' + objId + '</b>: пришлите ' + label + '.\nОтмена — /cancel', MAIN_KB);
+      }
+      return new Response('ok');
+    }
+
     if (d.indexOf('maint:') === 0) {
       const on = d === 'maint:on';
       try {
@@ -340,6 +389,60 @@ export async function handleTelegram(request, env) {
     '🌐 Открыть сайт': '/site'
   };
   const cmd = BTN[msg.text.trim()] || (parts[0] || '').toLowerCase();
+
+  /* ✏️ ждём значение поля для редактирования объекта */
+  if (String(msg.text).charAt(0) !== '/' && !BTN[msg.text.trim()]) {
+    let st = null;
+    try { st = await env.KV.get('editstate:' + fromId); } catch (e) { st = null; }
+    if (st) {
+      try {
+        const s = JSON.parse(st);
+        const file = await ghGet(env, env.DATA_FILE || 'js/data.json');
+        const js = JSON.parse(base64ToText(file.content));
+        const list = Array.isArray(js) ? js : js.objects;
+        const i2 = list.findIndex((x) => Number(x.id) === Number(s.id));
+        if (i2 < 0) throw new Error('объект не найден');
+
+        let okMsg = '';
+        if (s.field === 'price') {
+          const n = Number(String(msg.text).replace(/\D/g, ''));
+          if (!n || n < 1000) throw new Error('цена должна быть числом');
+          list[i2].price = n;
+          okMsg = 'Новая цена: <b>' + n.toLocaleString('ru-RU') + ' ₽</b>';
+        } else if (s.field === 'title') {
+          const t = String(msg.text).trim().slice(0, 140);
+          if (t.length < 5) throw new Error('слишком короткий заголовок');
+          list[i2].title = t;
+          okMsg = 'Новый заголовок: <b>' + esc(t) + '</b>';
+        } else {
+          const d = String(msg.text).trim().slice(0, 4000);
+          if (d.length < 20) throw new Error('слишком короткое описание');
+          list[i2].description = d;
+          okMsg = 'Описание обновлено (' + d.length + ' символов)';
+        }
+
+        await ghPut(env, env.DATA_FILE || 'js/data.json', textToBase64(JSON.stringify(js, null, 2) + '\n'),
+          'Бот: правка объекта #' + s.id, file.sha);
+
+        let pageUrl = '';
+        try {
+          const page = await saveObjectPage(env, list[i2], list, 'Бот: страница объекта #' + s.id);
+          pageUrl = page && page.url ? page.url : '';
+          await pingIndexNow([pageUrl, 'https://dom-mc.ru/catalog.html']);
+        } catch (e) { /* страница обновится при следующей правке */ }
+
+        await logAction(env, { id: String(fromId), name: 'бот' }, 'object.edit', 'object:' + s.id, { field: s.field });
+        await env.KV.delete('editstate:' + fromId).catch(() => {});
+        await tgSend(env, msg.chat.id,
+          '✅ <b>Объект №' + s.id + ' обновлён</b>\n\n' + okMsg +
+          (pageUrl ? '\n🔗 ' + pageUrl : '') +
+          '\n\nСайт обновится в течение 1–2 минут.', MAIN_KB);
+      } catch (e) {
+        await tgSend(env, msg.chat.id, '⚠️ Не получилось: ' + esc(String((e && e.message) || e)) + '\nПопробуйте ещё раз или /cancel', MAIN_KB);
+      }
+      return new Response('ok');
+    }
+  }
   const arg = parts[1];
 
   if (cmd === '/start' || cmd === '/help') {
@@ -592,6 +695,112 @@ export async function handleTelegram(request, env) {
     return new Response('ok');
   }
 
+  /* ✏️ Редактирование объекта */
+  if (cmd === '/edit') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Редактирование доступно только владельцу.'); return new Response('ok'); }
+    if (String(arg).toLowerCase() === 'list') {
+      const list = await loadCatalog(env);
+      const items = list.slice().sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 10);
+      const rows = items.map((o) => [{ text: '#' + o.id + ' · ' + String(o.title || '').slice(0, 32), callback_data: 'edit:' + o.id + ':price' }]);
+      await tgSend(env, msg.chat.id, '✏️ Выберите объект (кнопка откроет правку цены):', { inline_keyboard: rows });
+      return new Response('ok');
+    }
+    const id = Number(arg);
+    if (!id) {
+      await tgSend(env, msg.chat.id, 'Формат: <code>/edit 52</code> — правка цены, заголовка или описания.\nСписок объектов: <code>/edit list</code>', MAIN_KB);
+      return new Response('ok');
+    }
+    const list = await loadCatalog(env);
+    const o = list.find((x) => Number(x.id) === id);
+    if (!o) { await tgSend(env, msg.chat.id, 'Объект №' + id + ' не найден. Список: /edit list', MAIN_KB); return new Response('ok'); }
+    await tgSend(env, msg.chat.id,
+      '✏️ <b>Объект №' + o.id + '</b>\n' + esc(o.title || '') + '\n' +
+      'Цена: ' + (Number(o.price) ? Number(o.price).toLocaleString('ru-RU') + ' ₽' : '—') + '\n\nЧто меняем?',
+      {
+        inline_keyboard: [[
+          { text: '💰 Цена', callback_data: 'edit:' + o.id + ':price' },
+          { text: '📝 Заголовок', callback_data: 'edit:' + o.id + ':title' }
+        ], [
+          { text: '📄 Описание', callback_data: 'edit:' + o.id + ':desc' },
+          { text: '🗑 Снять', callback_data: 'soldask:' + o.id }
+        ]]
+      });
+    return new Response('ok');
+  }
+
+  /* 📊 Отчёт за период */
+  if (cmd === '/report') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Отчёт доступен только владельцу.'); return new Response('ok'); }
+    const p = String(arg || 'day').toLowerCase();
+    const period = p === 'week' || p === 'неделя' ? 'week' : p === 'month' || p === 'месяц' ? 'month' : 'day';
+    const d = await reportData(env, period);
+    const label = period === 'week' ? 'за 7 дней' : period === 'month' ? 'за 30 дней' : 'за сегодня';
+    const rows = (d.byStaff || []).map((r) => '• ' + esc(r.name) + ' — ' + r.n + ', закрыто ' + (r.done || 0)).join('\n');
+    await tgSend(env, msg.chat.id,
+      '📊 <b>Отчёт ' + label + '</b>\n\n' +
+      '👀 Посетители: <b>' + d.visits + '</b>\n' +
+      '📞 Заявки: <b>' + d.leads + '</b>\n' +
+      '🆕 Новых: ' + d.fresh + ' · 🛠 в работе: ' + d.inwork + ' · ✅ закрыто: ' + d.done + '\n' +
+      '🎯 Конверсия: <b>' + d.conversion + '%</b>\n\n' +
+      '👥 <b>По сотрудникам</b>\n' + (rows || '• пока нет данных') + '\n\n' +
+      '<code>/report week</code> · <code>/report month</code>', MAIN_KB);
+    return new Response('ok');
+  }
+
+  /* 👥 Сотрудники и их заявки */
+  if (cmd === '/staff') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Доступно только владельцу.'); return new Response('ok'); }
+    const list = await staffList(env);
+    const d = await reportData(env, 'month');
+    const staffLines = list.map((s) => '• ' + esc(s.name) + ' · ' + (s.role || 'manager') + (Number(s.active) ? '' : ' · выкл')).join('\n') || '• список пуст';
+    const workLines = (d.byStaff || []).map((r) => '• ' + esc(r.name) + ' — ' + r.n + ' заявок, закрыто ' + (r.done || 0)).join('\n') || '• пока нет данных';
+    await tgSend(env, msg.chat.id,
+      '👥 <b>Сотрудники</b>\n' + staffLines + '\n\n' +
+      '📊 <b>Заявки за 30 дней</b>\n' + workLines + '\n\n' +
+      'Добавить или изменить — в админке, раздел «Сотрудники».', MAIN_KB);
+    return new Response('ok');
+  }
+
+  /* 🔔 Карточка заявки с кнопками */
+  if (cmd === '/remind') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Доступно только владельцу.'); return new Response('ok'); }
+    const id = Number(arg);
+    if (!id) { await tgSend(env, msg.chat.id, 'Формат: <code>/remind 12</code> — пришлю карточку заявки с кнопками.', MAIN_KB); return new Response('ok'); }
+    const row = await env.DB.prepare('SELECT * FROM leads WHERE id = ?').bind(id).first();
+    if (!row) { await tgSend(env, msg.chat.id, 'Заявка №' + id + ' не найдена.', MAIN_KB); return new Response('ok'); }
+    await tgSend(env, msg.chat.id, leadCardText(row, 600), KB(id));
+    return new Response('ok');
+  }
+
+  /* 💾 Бэкап базы файлом в чат */
+  if (cmd === '/backup') {
+    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Бэкап доступен только владельцу.'); return new Response('ok'); }
+    try {
+      const leads = await env.DB.prepare('SELECT * FROM leads ORDER BY id DESC LIMIT 2000').all();
+      let reviews = { results: [] };
+      try { reviews = await env.DB.prepare('SELECT * FROM site_reviews ORDER BY id DESC LIMIT 1000').all(); } catch (e) {}
+      let objects = [];
+      try { objects = await loadCatalog(env); } catch (e) {}
+      const staff = await staffList(env);
+      const dump = {
+        exported_at: new Date().toISOString(),
+        site: 'dom-mc.ru',
+        leads: leads.results || [],
+        site_reviews: reviews.results || [],
+        staff: staff,
+        objects: objects
+      };
+      const fname = 'moydom-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      const sent = await tgSendDocument(env, msg.chat.id, fname, JSON.stringify(dump, null, 1),
+        '💾 Бэкап: ' + (leads.results || []).length + ' заявок, ' + objects.length + ' объектов');
+      if (!sent || !sent.ok) await tgSend(env, msg.chat.id, '⚠️ Не удалось отправить файл. Попробуйте ещё раз.', MAIN_KB);
+      await logAction(env, { id: String(fromId), name: 'бот' }, 'backup', 'db', { leads: (leads.results || []).length });
+    } catch (e) {
+      await tgSend(env, msg.chat.id, '⚠️ Бэкап не получился: ' + esc(String((e && e.message) || e)), MAIN_KB);
+    }
+    return new Response('ok');
+  }
+
   if (cmd === '/pause' || String(msg.text || '').trim() === '⏸ Пауза') {
     if (!isAdmin(env, fromId)) {
       await tgSend(env, msg.chat.id, '⛔ Пауза доступна только владельцу.');
@@ -833,6 +1042,15 @@ export async function statsText(env) {
 
   const top = (pages.results || []).map((p) => '• ' + esc(p.page || '/') + ' — ' + p.n).join('\n') || '• пока нет данных';
 
+  const doneWeek = await env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE status = 'done' AND created_at >= date('now','-6 days')").first();
+  const byStaff = await env.DB.prepare(
+    "SELECT COALESCE(NULLIF(owner_name, ''), 'без ответственного') AS name, COUNT(*) AS n, SUM(status = 'done') AS done " +
+    "FROM leads WHERE created_at >= date('now','-6 days') GROUP BY name ORDER BY n DESC"
+  ).all();
+  const staffBlock = (byStaff.results || [])
+    .map((r) => '• ' + esc(r.name) + ' — ' + r.n + ', закрыто ' + (r.done || 0))
+    .join('\n');
+
   let metrika = '';
   try {
     const m = await metrikaSummary(env, 7);
@@ -851,10 +1069,38 @@ export async function statsText(env) {
     'Заявок сегодня: <b>' + (t ? t.n : 0) + '</b>\n' +
     'Заявок за 7 дней: <b>' + (w ? w.n : 0) + '</b>\n' +
     'Новых (не обработано): <b>' + (fresh ? fresh.n : 0) + '</b>\n' +
+    'Закрыто за 7 дней: <b>' + (doneWeek ? doneWeek.n : 0) + '</b>\n' +
     'Кликов «позвонить»: <b>' + (tel ? tel.n : 0) + '</b>\n' +
     botLine +
     metrika +
-    '\n<b>Топ страниц:</b>\n' + top;
+    '\n<b>Топ страниц:</b>\n' + top +
+    (staffBlock ? '\n\n👥 <b>Сотрудники, 7 дней</b>\n' + staffBlock : '');
+}
+
+/* Ежедневный бэкап базы файлом в Telegram */
+export async function dailyBackup(env) {
+  if (!env.BOT_TOKEN) return;
+  try {
+    const leads = await env.DB.prepare('SELECT * FROM leads ORDER BY id DESC LIMIT 2000').all();
+    let reviews = { results: [] };
+    try { reviews = await env.DB.prepare('SELECT * FROM site_reviews ORDER BY id DESC LIMIT 1000').all(); } catch (e) {}
+    let objects = [];
+    try { objects = await loadCatalog(env); } catch (e) {}
+    const staff = await staffList(env);
+    const dump = {
+      exported_at: new Date().toISOString(),
+      site: 'dom-mc.ru',
+      leads: leads.results || [],
+      site_reviews: reviews.results || [],
+      staff: staff,
+      objects: objects
+    };
+    const fname = 'moydom-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    const text = JSON.stringify(dump, null, 1);
+    for (const id of adminIds(env)) {
+      await tgSendDocument(env, id, fname, text, '💾 Ежедневный бэкап базы');
+    }
+  } catch (e) { /* тихо */ }
 }
 
 /* ---------- ежедневная сводка по cron ---------- */

@@ -83,6 +83,7 @@ export async function handleLead(request, env, ctx) {
     // уведомление отправляем в фоне: ответ посетителю не ждёт Telegram
     const notify = tgNotify(env, text, {
       inline_keyboard: [[
+        { text: '🙋 Взять', callback_data: 'take:' + id },
         { text: '📞 В работе', callback_data: 'st:' + id + ':inwork' },
         { text: '✅ Готово', callback_data: 'st:' + id + ':done' },
         { text: '🗑 Удалить', callback_data: 'del:' + id }

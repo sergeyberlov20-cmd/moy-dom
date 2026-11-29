@@ -1,6 +1,6 @@
 import { json, corsPreflight, readJson, corsHeaders, isMaintenance, isBotPaused } from './lib.js';
 import { handleLead, handleEvent } from './leads.js';
-import { handleTelegram, dailyDigest, tgSetup, tgTest, tgDiag, tgProfile } from './bot.js';
+import { handleTelegram, dailyDigest, dailyBackup, tgSetup, tgTest, tgDiag, tgProfile } from './bot.js';
 import { handleTgQueue } from './tgqueue.js';
 import { monitor } from "./monitor.js";
 import { remindStale } from './remind.js';
@@ -11,8 +11,10 @@ import { redeemInviteForPanel } from './invite.js';
 import { ghDiag } from './diag.js';
 import {
   adminLogin, adminVerify, adminLogout, adminMe,
-  adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats
+  adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin
 } from './admin.js';
+import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
+import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave } from './adminObjects.js';
 
 const RT = [
   ['/api/status', 'GET', async (request, env) => json({
@@ -65,7 +67,17 @@ const RT = [
   ['/api/admin/lead', 'POST', adminUpdateLead],
   ['/api/admin/stats', 'GET', adminStats],
   ['/api/admin/botstats', 'GET', adminBotStats],
-  ['/api/admin/export', 'GET', adminExport]
+  ['/api/admin/export', 'GET', adminExport],
+  ['/api/admin/staff', 'GET', (r, e) => adminStaff(r, e, requireAdmin)],
+  ['/api/admin/staff', 'POST', (r, e) => adminStaff(r, e, requireAdmin)],
+  ['/api/admin/lead/assign', 'POST', (r, e) => adminLeadAssign(r, e, requireAdmin)],
+  ['/api/admin/report', 'GET', (r, e) => adminReport(r, e, requireAdmin)],
+  ['/api/admin/audit', 'GET', (r, e) => adminAudit(r, e, requireAdmin)],
+  ['/api/admin/objects', 'GET', (r, e) => adminObjectsList(r, e, requireAdmin)],
+  ['/api/admin/object/save', 'POST', (r, e) => adminObjectSave(r, e, requireAdmin)],
+  ['/api/admin/object/remove', 'POST', (r, e) => adminObjectRemove(r, e, requireAdmin)],
+  ['/api/admin/blog', 'GET', (r, e) => adminBlogList(r, e, requireAdmin)],
+  ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireAdmin)]
 ];
 
 export default {
@@ -98,6 +110,7 @@ export default {
     } else if (cron === '0 6 * * *') {
       ctx.waitUntil(releaseScheduled(env).catch(() => null));
       ctx.waitUntil(dailyDigest(env));
+      ctx.waitUntil(dailyBackup(env).catch(() => null));
     } else if (cron === '0 4 1,15 * *') {
       // раз в две недели: 1-го и 15-го в 07:00 МСК
       ctx.waitUntil(runReviewsCron(env).catch(() => null));

@@ -61,3 +61,24 @@ CREATE TABLE IF NOT EXISTS site_reviews (
 );
 
 CREATE INDEX IF NOT EXISTS idx_site_reviews_status ON site_reviews (status, created_at DESC);
+
+-- Сотрудники (роли) и журнал действий
+CREATE TABLE IF NOT EXISTS staff (
+  id         TEXT PRIMARY KEY,
+  name       TEXT NOT NULL,
+  role       TEXT NOT NULL DEFAULT 'manager',
+  active     INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS audit (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  actor_id   TEXT,
+  actor_name TEXT,
+  action     TEXT NOT NULL,
+  target     TEXT,
+  meta       TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_created ON audit (created_at DESC);

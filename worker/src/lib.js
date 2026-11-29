@@ -81,6 +81,21 @@ async function tgApi(env, method, payload) {
   });
 }
 
+/* Отправка файла (используется для бэкапа базы) */
+async function tgSendDocument(env, chatId, filename, text, caption) {
+  if (!env.BOT_TOKEN) return null;
+  try {
+    const fd = new FormData();
+    fd.append('chat_id', String(chatId));
+    if (caption) fd.append('caption', String(caption).slice(0, 900));
+    fd.append('document', new Blob([text], { type: 'application/json' }), filename);
+    const r = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendDocument', { method: 'POST', body: fd });
+    return await r.json().catch(function () { return null; });
+  } catch (e) {
+    return null;
+  }
+}
+
 const tgSend = async (env, chatId, text, reply_markup) => {
   const r = await tgApi(env, 'sendMessage', {
     chat_id: chatId, text, parse_mode: 'HTML', reply_markup, disable_web_page_preview: true
@@ -250,4 +265,4 @@ const NAV_KB = {
   ]]
 };
 
-export { json, esc, clean, corsHeaders, corsPreflight, randomHex, ipHash, rateLimited, readJson, tgApi, tgSend, tgNotify, tgDelete, tgTrack, tgPurge, isAdmin, isMaintenance, adminIds, allAdminIds, extraAdminIds, isAllowedAdmin, setExtraAdmins, STATUSES, EVENT_TYPES, MAIN_KB, NAV_KB, isBotPaused, setBotPaused, botPausedInfo };
+export { json, esc, clean, corsHeaders, corsPreflight, randomHex, ipHash, rateLimited, readJson, tgApi, tgSend, tgSendDocument, tgNotify, tgDelete, tgTrack, tgPurge, isAdmin, isMaintenance, adminIds, allAdminIds, extraAdminIds, isAllowedAdmin, setExtraAdmins, STATUSES, EVENT_TYPES, MAIN_KB, NAV_KB, isBotPaused, setBotPaused, botPausedInfo };
