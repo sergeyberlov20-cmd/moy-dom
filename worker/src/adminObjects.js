@@ -125,6 +125,57 @@ export async function adminObjectPrice(request, env, requireAdmin) {
   return json({ ok: true, id: id, price: price }, 200, corsHeaders(request, env));
 }
 
+/* ---------- создание объекта ---------- */
+export async function adminObjectCreate(request, env, requireOwner) {
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const title = clean(body && body.title, 140);
+  const price = Math.round(Number(body && body.price) || 0);
+  if (!title || !price) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const file = await ghGet(env, DATA);
+  if (!file) return json({ ok: false, error: 'no_data' }, 500, corsHeaders(request, env));
+
+  const js = JSON.parse(base64ToText(file.content));
+  const list = Array.isArray(js) ? js : js.objects;
+  const id = list.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0) + 1;
+
+  const obj = {
+    id: id,
+    type: clean(body.type, 40) || 'Квартира',
+    deal: clean(body.deal, 30) || 'Продажа',
+    title: title,
+    price: price,
+    address: clean(body.address, 200),
+    phone: clean(body.phone, 40),
+    rooms: Math.max(0, Math.round(Number(body.rooms) || 0)),
+    area: Math.max(0, Number(body.area) || 0),
+    floor: Math.max(0, Math.round(Number(body.floor) || 0)),
+    floors: Math.max(0, Math.round(Number(body.floors) || 0)),
+    lat: Number(body.lat) || 0,
+    lon: Number(body.lon) || 0,
+    image: '',
+    images: [],
+    description: clean(body.description, 4000),
+    date: new Date().toISOString().slice(0, 10)
+  };
+
+  list.unshift(obj);
+  await ghPut(env, DATA, textToBase64(JSON.stringify(js, null, 2) + '\n'),
+    'Админка: новый объект #' + id + ' — ' + title, file.sha);
+
+  let pageUrl = '';
+  try {
+    const page = await saveObjectPage(env, obj, list, 'Админка: страница объекта #' + id);
+    pageUrl = page && page.url ? page.url : '';
+    await pingIndexNow([pageUrl, 'https://dom-mc.ru/catalog.html']);
+  } catch (e) { /* страница обновится при следующей правке */ }
+
+  await logAction(env, { id: 'admin', name: 'админка' }, 'object.create', 'object:' + id, { title: title, price: price });
+  return json({ ok: true, id: id, object: obj, page: pageUrl }, 200, corsHeaders(request, env));
+}
+
 /* ---------- объекты ---------- */
 export async function adminObjectsList(request, env, requireAdmin) {
   if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
@@ -318,6 +369,120 @@ export async function adminBlogSave(request, env, requireAdmin) {
 
   await logAction(env, { id: 'admin', name: 'админка' }, 'blog.save', 'blog:' + href, { title: title, date: date });
   return json({ ok: true, href: href }, 200, corsHeaders(request, env));
+}
+
+/* ---------- создание статьи ---------- */
+const escH = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function translit(s) {
+  const map = {
+    а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y',
+    к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f',
+    х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya'
+  };
+  return String(s || '').toLowerCase().split('').map((ch) => (map[ch] !== undefined ? map[ch] : (/[a-z0-9]/.test(ch) ? ch : '-'))).join('')
+    .replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'article';
+}
+
+async function buildArticle(env, p) {
+  const tpl = await ghGet(env, 'blog/blog-ocenka-kvartiry.html');
+  if (!tpl) throw new Error('нет шаблона статьи');
+  let s = base64ToText(tpl.content);
+
+  const url = 'https://dom-mc.ru/blog/' + p.slug + '.html';
+  const coverRel = '../' + (p.cover || 'images/blog/placeholder.webp');
+  const absCover = 'https://dom-mc.ru/' + (p.cover || 'images/blog/placeholder.webp');
+  const dateText = humanDate(p.date);
+  const title = escH(p.title);
+  const desc = escH(p.desc);
+
+  s = s.replace(/<title>[^<]*<\/title>/, '<title>' + title + ' — Блог «Мой Дом»</title>');
+  s = s.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + desc + '$2');
+  s = s.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + url + '$2');
+  s = s.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + title + '$2');
+  s = s.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + desc + '$2');
+  s = s.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + url + '$2');
+  s = s.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1' + absCover + '$2');
+  s = s.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + title + '$2');
+  s = s.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + desc + '$2');
+  s = s.replace(/(<meta name="twitter:image" content=")[^"]*(")/, '$1' + absCover + '$2');
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: p.title,
+    description: p.desc,
+    image: [absCover],
+    datePublished: p.date,
+    dateModified: p.date,
+    inLanguage: 'ru-RU',
+    author: { '@type': 'Organization', name: 'Мультицентр недвижимости «Мой Дом»', url: 'https://dom-mc.ru/' },
+    publisher: { '@type': 'Organization', name: 'Мультицентр недвижимости «Мой Дом»' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url }
+  };
+  s = s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+
+  s = s.replace(/(<h1[^>]*>)[\s\S]*?(<\/h1>)/, '$1' + title + '$2');
+  s = s.replace(/<time datetime="[^"]*">[^<]*<\/time>/, '<time datetime="' + p.date + '">' + dateText + '</time>');
+  s = s.replace(/(<img class="post-cover"[^>]*src=")[^"]*(")/, '$1' + coverRel + '$2');
+
+  const cut = cutBlock(s, '<div class="post-body">');
+  if (cut) s = s.slice(0, cut.innerStart) + '\n' + p.body + '\n    ' + s.slice(cut.innerEnd);
+  return s;
+}
+
+export async function adminBlogCreate(request, env, requireOwner) {
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const title = clean(body && body.title, 160);
+  const desc = clean(body && body.desc, 300);
+  const text = sanitizeBody(body && body.body);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String((body && body.date) || '')) ? body.date : new Date().toISOString().slice(0, 10);
+  const tag = clean(body && body.tag, 40) || 'Советы';
+  const cover = clean(body && body.cover, 200);
+
+  if (!title || !desc || !text) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const slug = 'blog-' + translit(title) + '-' + Date.now().toString(36);
+  const pagePath = 'blog/' + slug + '.html';
+
+  let html;
+  try {
+    html = await buildArticle(env, { slug: slug, title: title, desc: desc, date: date, body: text, cover: cover });
+  } catch (e) {
+    return json({ ok: false, error: String((e && e.message) || e) }, 500, corsHeaders(request, env));
+  }
+
+  await ghPut(env, pagePath, textToBase64(html), 'Админка: новая статья — ' + title);
+
+  const f = await ghGet(env, BLOG);
+  if (!f) return json({ ok: false, error: 'no_blog' }, 500, corsHeaders(request, env));
+
+  let list = base64ToText(f.content);
+  const coverCard = cover || 'images/blog/placeholder.webp';
+  const card =
+    '<article class="blog-card" data-cat="' + escH(tag) + '" data-publish="' + date + '">\n' +
+    '      <a class="blog-card-img" href="' + slug + '.html"><img src="../' + coverCard + '" alt="' + title + '" loading="lazy"></a>\n' +
+    '      <div class="blog-card-body">\n' +
+    '        <div class="blog-meta"><span class="blog-tag green">' + escH(tag) + '</span><time datetime="' + date + '">' + humanDate(date) + '</time></div>\n' +
+    '        <h3><a href="' + slug + '.html">' + title + '</a></h3>\n' +
+    '        <p>' + desc + '</p>\n' +
+    '        <div class="blog-links"><a class="blog-read" href="' + slug + '.html">Читать полностью</a></div>\n' +
+    '      </div>\n' +
+    '    </article>';
+
+  const first = list.indexOf('<article class="blog-card"');
+  if (first < 0) return json({ ok: false, error: 'no_cards' }, 500, corsHeaders(request, env));
+  list = list.slice(0, first) + card + '\n\n    ' + list.slice(first);
+  list = sortCards(list);
+
+  await ghPut(env, BLOG, textToBase64(list), 'Админка: карточка статьи ' + slug, f.sha);
+
+  try { await pingIndexNow(['https://dom-mc.ru/blog/' + slug + '.html', 'https://dom-mc.ru/blog/']); } catch (e) {}
+  await logAction(env, { id: 'admin', name: 'админка' }, 'blog.create', 'blog:' + slug, { title: title, date: date });
+
+  return json({ ok: true, href: slug + '.html', url: 'https://dom-mc.ru/blog/' + slug + '.html' }, 200, corsHeaders(request, env));
 }
 
 /* ---------- текст статьи ---------- */
