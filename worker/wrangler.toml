@@ -8,6 +8,13 @@ workers_dev = true
 # preview-адреса не нужны
 preview_urls = false
 
+# --- API на своём домене (после перевода домена на Cloudflare) ---
+# Тогда сайт и админка ходят на https://dom-mc.ru/api/* — без зависимости от *.workers.dev.
+# Раскомментируйте и задеплойте: npx wrangler deploy
+# routes = [
+#   { pattern = "dom-mc.ru/api/*", zone_name = "dom-mc.ru" }
+# ]
+
 # --- База (SQLite) ---
 # Создать: npx wrangler d1 create moydom
 # Затем вставить сюда database_id из вывода команды

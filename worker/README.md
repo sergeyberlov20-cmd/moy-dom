@@ -66,12 +66,30 @@ https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<WORKER_URL>/api/tg/webho
 
 ## 5. Подключить сайт
 
-1. `js/api.js` — впишите адрес в `const BASE = 'https://…workers.dev';`
-2. `admin/leads.html` — впишите тот же адрес в `const API = '';`
-3. Запушьте в `main`. Через 1–2 минуты сайт начнёт отправлять заявки в базу и в Telegram.
+Адреса API уже прописаны, менять их вручную не нужно: `js/api.js` и `admin/app.js` при загрузке
+проверяют свой домен (`/api/status`) и, если там есть воркер, работают через него; иначе
+автоматически используют `https://moydom-leads.sergeyberlov20.workers.dev`.
 
 Проверка: отправьте заявку на `/contacts.html` → сообщение в боте;
 затем `/admin/leads.html` → «Получить код» → код в Telegram → войти.
+
+## 5.1. API на своём домене (чтобы не зависеть от *.workers.dev)
+
+Нужно, если `workers.dev` в РФ режут или хочется один домен для сайта и API.
+
+1. Переведите домен `dom-mc.ru` на Cloudflare (смена NS у регистратора на выданные Cloudflare).
+2. В `wrangler.toml` раскомментируйте маршрут:
+   ```toml
+   routes = [
+     { pattern = "dom-mc.ru/api/*", zone_name = "dom-mc.ru" }
+   ]
+   ```
+3. Задеплойте: `npx wrangler deploy`.
+4. Проверьте: `https://dom-mc.ru/api/status` должен вернуть JSON (а не HTML-страницу сайта).
+
+После этого сайт и админка сами переключатся на `/api/*` — пересборка сайта не нужна.
+`workers_dev = true` оставляем как резервный адрес.
+
 
 ## Команды бота
 
