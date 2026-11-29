@@ -1,6 +1,6 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-29T17:50:11.881Z",
+ "builtAt": "2026-11-29T18:06:26.421Z",
  "version": "v144cb462",
  "files": 1568,
  "hash": "fe7a04d885684195dd2c469c042d01140f597b94feca23f8641ca308853dcf65",
@@ -1574,5 +1574,5 @@
   "worker/wrangler.toml": "91b89ae6deb927799856dc4736981ba69de5eeb63af9798799bb7ce9b92d677b",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "e370f65fad2befd92975c9bb2c3441a0e9504f163ad568de459f842fc7f8a56b"
+ "signature": "3d67be044fd1828017fb8b39ae1d5cf0c814a8caa95c41ab5711bac85dda6568"
 }
