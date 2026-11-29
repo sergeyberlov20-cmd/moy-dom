@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-29T16:26:23.556Z",
- "version": "vf951178a",
+ "builtAt": "2026-11-29T16:27:11.838Z",
+ "version": "vcbfb4f2a",
  "files": 1568,
- "hash": "6f3146eb2b19dbd6ee162af3c16e9fba800682834e9f57f0582200ad5b929189",
+ "hash": "cb2ada8e0e6a6bfc3bfe645b6fcf15d3f7325b57358bfc820b1470159cfccb77",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0135563a40f3717806fddb3f047366d62594a2cd7a9773d3d7b241ce82274404",
@@ -11,7 +11,7 @@
   "about.html": "42c3185549916bc52493d09e782e087c4a9b8bf123d0785abd2532efebbe8e83",
   "admin/app.js": "b93ebe46103446b567d31646d72a58ff86a7b815556673975ad2f3c55dec69cb",
   "admin/config.yml": "33941f0c89d066c010d2dc0fc3fd56b6d74976d601ade541607dbb91c2812116",
-  "admin/index.html": "5a82c4d0e1e567ccbcdf1d925301c6b02d8de6c36d706765bce73a951aa92810",
+  "admin/index.html": "938d7c7df4b50eb95c9b641841df9945ff16c2d5241b090c4120617d4305509c",
   "admin/join.html": "9a6c8f4b54cec17d81782ffaed4439a30e9fbde5bcc9e692db15b6121e18113e",
   "admin/leads.html": "86a35c5f3e764f53356b07611811ed9251d0d6567be81811791b4cd1418dfb85",
   "blog/blog-kompensacionnye-kvartiry.html": "d93a41311391270ed7ed042dd8799a5c635798caed62d1c4798a702104c0ddcd",
@@ -1454,7 +1454,7 @@
   "js/reviews.js": "9eb60c3b56255afebc017bde67b644718c214ea177471523fc381cafb98d8d31",
   "js/site-reviews.js": "43a6d8665a004c8c61abd80ba845cba03f9f263924ead5311de11adacdf1a795",
   "js/slider.js": "c38dc99c0561bca83e1d661e3f8f53943c03187a581c11e219c06153cd1c9167",
-  "js/sw.js": "6c8fcd45fa5aaf967ef66f6ecdcf955fa4e9808d56dee8d7f46a97933540bd09",
+  "js/sw.js": "695efae5b7e4505628cd1a3ca33e84a409c12aa1fb74bd38475ccb9742bf4b7c",
   "manifest.json": "12263af58a571e969fb57509b1b2119cc99dfa890ccddac728a7e72bd79fac1d",
   "object.html": "d7f80054e6b30078a9ac389aebf3024a2a718a6854057604c30d340589b8c0db",
   "objects/1.html": "ba64e3b327d24dba09d3456dcee7f37e73f6c29ef0dd336efc97f51be76c4a2d",
@@ -1574,5 +1574,5 @@
   "worker/wrangler.toml": "91b89ae6deb927799856dc4736981ba69de5eeb63af9798799bb7ce9b92d677b",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "7cb9f3e51c85dded7e0c3e80410a46bb3c5c8d06dbb2b3e3ab63ce2fe2183e1b"
+ "signature": "4e3cfcdc9e722797ab981d9805d6e28519b0e3e93ec723ca99b6e8c723d8b8c9"
 }
