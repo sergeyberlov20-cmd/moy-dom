@@ -39,6 +39,9 @@ ADMIN_IDS = "8240330397"
 TG_CHAT_ID = "8240330397"
 # Секретный путь вебхука бота
 WEBHOOK_PATH = "/api/tg/webhook"
+# Секрет для PHP-прокси (российский хостинг): прокси присылает его в X-MD-Proxy,
+# воркер доверяет реальному IP из X-Forwarded-For. Должен совпадать с PROXY_SECRET в api-proxy.php
+PROXY_SECRET = "md-proxy-7f3c9a1e5b2d4c60"
 # Номер счётчика Яндекс.Метрики (для сводок; можно оставить пустым)
 METRIKA_COUNTER_ID = ""
 # Репозиторий для команды /add (фото + каталог)

@@ -46,7 +46,7 @@ export async function handleLead(request, env, ctx) {
     }
   } catch (e) { /* если запрос не удался — просто продолжаем */ }
 
-  const iph = await ipHash(request);
+  const iph = await ipHash(request, env);
   // лимиты: 5 заявок / минуту, 10 / час, 30 / сутки с одного IP
   const minKey = 'cnt:leadM:' + iph;
   const hourKey = 'cnt:leadH:' + iph;
@@ -103,7 +103,7 @@ export async function handleEvent(request, env) {
   if (!body || types.indexOf(body.type) === -1) {
     return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
   }
-  const iph = await ipHash(request);
+  const iph = await ipHash(request, env);
 
   await env.DB.prepare(
     'INSERT INTO events (type, page, meta, ip_hash) VALUES (?, ?, ?, ?)'

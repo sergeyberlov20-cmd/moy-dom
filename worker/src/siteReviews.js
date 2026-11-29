@@ -40,7 +40,7 @@ export async function handleSiteReview(request, env, ctx) {
   if (text.length < 20) return json({ ok: false, error: 'text_short' }, 400, H);
   if (/https?:\/\/|www\./i.test(name + ' ' + text)) return json({ ok: false, error: 'links' }, 400, H);
 
-  const iph = await ipHash(request);
+  const iph = await ipHash(request, env);
 
   // лимиты: 3 отзыва в час, 10 в сутки с одного IP
   const hk = 'cnt:srevH:' + iph;

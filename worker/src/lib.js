@@ -38,8 +38,14 @@ function randomHex(bytes) {
   return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function ipHash(request) {
-  const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || '0.0.0.0';
+async function ipHash(request, env) {
+  // Если запрос пришёл от нашего PHP-прокси (российский хостинг), доверяем реальному IP клиента.
+  const secret = env && env.PROXY_SECRET;
+  const viaProxy = !!(secret && request.headers.get('X-MD-Proxy') === secret);
+  const xff = String(request.headers.get('X-Forwarded-For') || '').split(',')[0].trim();
+  const ip = (viaProxy && xff)
+    ? xff
+    : (request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || '0.0.0.0');
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|moydom'));
   return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
 }

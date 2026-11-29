@@ -23,7 +23,7 @@ export async function adminLogoutAll(request, env) {
 
 /* ---------- вход по одноразовому коду из бота ---------- */
 export async function adminLogin(request, env) {
-  const iph = await ipHash(request);
+  const iph = await ipHash(request, env);
   if (await rateLimited(env, 'login:' + iph, 30)) {
     return json({ ok: false, error: 'too_many' }, 429, corsHeaders(request, env));
   }
@@ -52,7 +52,7 @@ export async function adminLogin(request, env) {
 }
 
 export async function adminVerify(request, env) {
-  const iph = await ipHash(request);
+  const iph = await ipHash(request, env);
 
   // защита от подбора: не больше 10 неверных попыток за 15 минут
   const failKey = 'cnt:otpFail:' + iph;
