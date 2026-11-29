@@ -214,6 +214,72 @@ export async function adminBlogSave(request, env, requireAdmin) {
   return json({ ok: true, href: href }, 200, corsHeaders(request, env));
 }
 
+/* ---------- текст статьи ---------- */
+function cutBlock(html, marker) {
+  const start = html.indexOf(marker);
+  if (start < 0) return null;
+  const innerStart = start + marker.length;
+  let depth = 1;
+  const re = /<div\b|<\/div>/g;
+  re.lastIndex = innerStart;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    if (m[0] === '</div>') {
+      depth--;
+      if (depth === 0) return { innerStart: innerStart, innerEnd: m.index };
+    } else {
+      depth++;
+    }
+  }
+  return null;
+}
+
+function sanitizeBody(s) {
+  return String(s || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript:/gi, '')
+    .slice(0, 60000);
+}
+
+export async function adminArticleGet(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  const href = clean(new URL(request.url).searchParams.get('href'), 120);
+  if (!href) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const page = await ghGet(env, 'blog/' + href);
+  if (!page) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
+
+  const html = base64ToText(page.content);
+  const cut = cutBlock(html, '<div class="post-body">');
+  return json({ ok: true, href: href, body: cut ? html.slice(cut.innerStart, cut.innerEnd) : '' }, 200, corsHeaders(request, env));
+}
+
+export async function adminArticleSave(request, env, requireOwner) {
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const href = clean(body && body.href, 120);
+  const text = sanitizeBody(body && body.body);
+  if (!href || !text) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const pagePath = 'blog/' + href;
+  const page = await ghGet(env, pagePath);
+  if (!page) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
+
+  const html = base64ToText(page.content);
+  const cut = cutBlock(html, '<div class="post-body">');
+  if (!cut) return json({ ok: false, error: 'no_body' }, 400, corsHeaders(request, env));
+
+  const out = html.slice(0, cut.innerStart) + '\n' + text + '\n    ' + html.slice(cut.innerEnd);
+  await ghPut(env, pagePath, textToBase64(out), 'Админка: текст статьи ' + href, page.sha);
+  await logAction(env, { id: 'admin', name: 'админка' }, 'blog.text', 'blog:' + href, { chars: text.length });
+
+  return json({ ok: true, href: href, chars: text.length }, 200, corsHeaders(request, env));
+}
+
 /* ---------- обложка статьи ---------- */
 export async function adminBlogCover(request, env, requireAdmin) {
   if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
@@ -232,6 +298,7 @@ export async function adminBlogCover(request, env, requireAdmin) {
   if (!card) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
 
   const title = String(card.title || '').replace(/"/g, '');
+  const oldCover = ((card.raw.match(/<img[^>]*src="([^"]+)"/) || [])[1] || '').replace(/^\.\.\//, '');
   const img = '<img src="../' + thumb + '" srcset="../' + thumb + ' 640w, ../' + path + ' 1600w" ' +
     'sizes="(max-width: 600px) 92vw, 340px" alt="' + title + '" loading="lazy">';
 
@@ -257,6 +324,15 @@ export async function adminBlogCover(request, env, requireAdmin) {
   } catch (e) { /* страница обновится позже */ }
 
   await logAction(env, { id: 'admin', name: 'админка' }, 'blog.cover', 'blog:' + href, { path: path });
+
+  // старую загруженную обложку убираем, чтобы не копился мусор
+  if (oldCover && oldCover.indexOf('images/uploads/') === 0 && oldCover !== path && oldCover !== thumb) {
+    try {
+      const of = await ghGet(env, oldCover);
+      if (of) await ghDelete(env, oldCover, 'Админка: старая обложка ' + href, of.sha);
+    } catch (e) { /* не критично */ }
+  }
+
   return json({ ok: true, href: href, cover: path, thumb: thumb }, 200, corsHeaders(request, env));
 }
 

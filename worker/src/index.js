@@ -14,7 +14,7 @@ import {
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin, requireOwner
 } from './admin.js';
 import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
-import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover } from './adminObjects.js';
+import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover, adminArticleGet, adminArticleSave } from './adminObjects.js';
 
 const RT = [
   ['/api/status', 'GET', async (request, env) => json({
@@ -81,7 +81,9 @@ const RT = [
   ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireOwner)],
   ['/api/admin/upload', 'POST', (r, e) => adminUpload(r, e, requireOwner)],
   ['/api/admin/object/photo', 'POST', (r, e) => adminObjectPhoto(r, e, requireOwner)],
-  ['/api/admin/blog/cover', 'POST', (r, e) => adminBlogCover(r, e, requireOwner)]
+  ['/api/admin/blog/cover', 'POST', (r, e) => adminBlogCover(r, e, requireOwner)],
+  ['/api/admin/article', 'GET', (r, e) => adminArticleGet(r, e, requireAdmin)],
+  ['/api/admin/article', 'POST', (r, e) => adminArticleSave(r, e, requireOwner)]
 ];
 
 export default {
