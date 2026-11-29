@@ -221,6 +221,23 @@ export async function handleTelegram(request, env) {
       return new Response('ok');
     }
 
+    if (d.indexOf('soldask:') === 0) {
+      const objId = Number(d.split(':')[1]);
+      await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id });
+      if (update.callback_query.message) {
+        await tgSend(env, update.callback_query.message.chat.id,
+          '❓ Снять объект <b>№' + objId + '</b> с публикации?\n\n' +
+          'Он исчезнет из каталога, фото останутся на диске. Вернуть можно только повторным добавлением.',
+          {
+            inline_keyboard: [[
+              { text: '✅ Да, снять', callback_data: 'sold:' + objId },
+              { text: '❌ Отмена', callback_data: 'sold:no' }
+            ]]
+          });
+      }
+      return new Response('ok');
+    }
+
     if (d.indexOf('sold:') === 0) {
       if (d === 'sold:no') {
         await tgApi(env, 'answerCallbackQuery', { callback_query_id: update.callback_query.id, text: 'Отменено' });
@@ -318,6 +335,7 @@ export async function handleTelegram(request, env) {
     '🔗 Пригласить': '/invite',
     '👥 Люди': '/botstats',
     '💬 Отзывы': '/site-reviews',
+    '🗑 Снять объект': '/sold',
     '♻️ Сброс': '/reset',
     '🌐 Открыть сайт': '/site'
   };
@@ -542,7 +560,26 @@ export async function handleTelegram(request, env) {
     if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Снимать объекты может только владелец.'); return new Response('ok'); }
     const id = Number(arg);
     if (!id) {
-      await tgSend(env, msg.chat.id, 'Формат: <code>/sold 52</code> — снимет объект с публикации.', MAIN_KB);
+      try {
+        const list = await loadCatalog(env);
+        if (!list || !list.length) {
+          await tgSend(env, msg.chat.id, 'Каталог пуст — снимать нечего.', MAIN_KB);
+          return new Response('ok');
+        }
+        const money = (n) => (Number(n) ? String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽' : '');
+        const items = list.slice().sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 10);
+        const rows = items.map((o) => [{
+          text: '#' + o.id + ' · ' + String(o.title || '').slice(0, 32) + (o.price ? ' · ' + money(o.price) : ''),
+          callback_data: 'soldask:' + o.id
+        }]);
+        await tgSend(env, msg.chat.id,
+          '🗑 <b>Снять объект с публикации</b>\n\n' +
+          'Всего в каталоге: <b>' + list.length + '</b>. Выберите объект — покажу подтверждение.\n' +
+          'Или пришлите номер: <code>/sold 52</code>',
+          { inline_keyboard: rows });
+      } catch (e) {
+        await tgSend(env, msg.chat.id, '⚠️ Не удалось прочитать каталог: ' + esc(String((e && e.message) || e)), MAIN_KB);
+      }
       return new Response('ok');
     }
     await tgSend(env, msg.chat.id,
