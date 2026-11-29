@@ -11,10 +11,10 @@ import { redeemInviteForPanel } from './invite.js';
 import { ghDiag } from './diag.js';
 import {
   adminLogin, adminVerify, adminLogout, adminLogoutAll, adminMe,
-  adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin
+  adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin, requireOwner
 } from './admin.js';
 import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
-import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto } from './adminObjects.js';
+import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover } from './adminObjects.js';
 
 const RT = [
   ['/api/status', 'GET', async (request, env) => json({
@@ -70,17 +70,18 @@ const RT = [
   ['/api/admin/botstats', 'GET', adminBotStats],
   ['/api/admin/export', 'GET', adminExport],
   ['/api/admin/staff', 'GET', (r, e) => adminStaff(r, e, requireAdmin)],
-  ['/api/admin/staff', 'POST', (r, e) => adminStaff(r, e, requireAdmin)],
+  ['/api/admin/staff', 'POST', (r, e) => adminStaff(r, e, requireOwner)],
   ['/api/admin/lead/assign', 'POST', (r, e) => adminLeadAssign(r, e, requireAdmin)],
   ['/api/admin/report', 'GET', (r, e) => adminReport(r, e, requireAdmin)],
-  ['/api/admin/audit', 'GET', (r, e) => adminAudit(r, e, requireAdmin)],
+  ['/api/admin/audit', 'GET', (r, e) => adminAudit(r, e, requireOwner)],
   ['/api/admin/objects', 'GET', (r, e) => adminObjectsList(r, e, requireAdmin)],
   ['/api/admin/object/save', 'POST', (r, e) => adminObjectSave(r, e, requireAdmin)],
-  ['/api/admin/object/remove', 'POST', (r, e) => adminObjectRemove(r, e, requireAdmin)],
+  ['/api/admin/object/remove', 'POST', (r, e) => adminObjectRemove(r, e, requireOwner)],
   ['/api/admin/blog', 'GET', (r, e) => adminBlogList(r, e, requireAdmin)],
-  ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireAdmin)],
-  ['/api/admin/upload', 'POST', (r, e) => adminUpload(r, e, requireAdmin)],
-  ['/api/admin/object/photo', 'POST', (r, e) => adminObjectPhoto(r, e, requireAdmin)]
+  ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireOwner)],
+  ['/api/admin/upload', 'POST', (r, e) => adminUpload(r, e, requireOwner)],
+  ['/api/admin/object/photo', 'POST', (r, e) => adminObjectPhoto(r, e, requireOwner)],
+  ['/api/admin/blog/cover', 'POST', (r, e) => adminBlogCover(r, e, requireOwner)]
 ];
 
 export default {

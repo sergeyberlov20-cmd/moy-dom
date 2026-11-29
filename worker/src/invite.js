@@ -46,7 +46,10 @@ export async function redeemInviteForPanel(env, code) {
   if (!raw) return { ok: false, error: 'invalid' };
 
   const token = randomHex(32);
-  await env.KV.put('sess:' + token, 'invite', { expirationTtl: 60 * 60 * 24 * 30 });
+  let ep = 1;
+  try { ep = Number(await env.KV.get('auth:epoch')) || 1; } catch (e) { ep = 1; }
+  // приглашённый получает роль «сотрудник»: может брать заявки и смотреть каталог, но не удалять
+  await env.KV.put('sess:' + token, JSON.stringify({ ts: Date.now(), ip: null, ua: 'invite', epoch: ep, role: 'staff' }), { expirationTtl: 60 * 60 * 24 * 30 });
   await env.KV.delete(key(c));
   return { ok: true, token: token };
 }

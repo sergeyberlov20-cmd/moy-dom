@@ -151,7 +151,8 @@ export async function adminBlogList(request, env, requireAdmin) {
     const f = await ghGet(env, BLOG);
     if (!f) return json({ ok: false, error: 'no_blog' }, 500, corsHeaders(request, env));
     const items = parseCards(base64ToText(f.content)).map((c) => ({
-      href: c.href, title: c.title, desc: c.desc, date: c.date, dateText: c.dateText, tag: c.tag
+      href: c.href, title: c.title, desc: c.desc, date: c.date, dateText: c.dateText, tag: c.tag,
+      cover: ((c.raw.match(/<img[^>]*src="([^"]+)"/) || [])[1] || '').replace(/^\.\.\//, '')
     }));
     return json({ ok: true, total: items.length, items }, 200, corsHeaders(request, env));
   } catch (e) {
@@ -211,6 +212,52 @@ export async function adminBlogSave(request, env, requireAdmin) {
 
   await logAction(env, { id: 'admin', name: 'админка' }, 'blog.save', 'blog:' + href, { title: title, date: date });
   return json({ ok: true, href: href }, 200, corsHeaders(request, env));
+}
+
+/* ---------- обложка статьи ---------- */
+export async function adminBlogCover(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const href = clean(body && body.href, 120);
+  const path = clean(body && body.path, 200);
+  const thumb = clean(body && body.thumb, 200) || path;
+  if (!href || !path) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const f = await ghGet(env, BLOG);
+  if (!f) return json({ ok: false, error: 'no_blog' }, 500, corsHeaders(request, env));
+
+  let html = base64ToText(f.content);
+  const card = parseCards(html).find((c) => c.href === href);
+  if (!card) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
+
+  const title = String(card.title || '').replace(/"/g, '');
+  const img = '<img src="../' + thumb + '" srcset="../' + thumb + ' 640w, ../' + path + ' 1600w" ' +
+    'sizes="(max-width: 600px) 92vw, 340px" alt="' + title + '" loading="lazy">';
+
+  let block = card.raw.replace(/<a class="blog-card-img"[^>]*>[\s\S]*?<\/a>/,
+    '<a class="blog-card-img" href="' + href + '">' + img + '</a>');
+
+  html = html.slice(0, card.start) + block + html.slice(card.end);
+  await ghPut(env, BLOG, textToBase64(html), 'Админка: обложка статьи ' + href, f.sha);
+
+  // обложка в самой статье + соцсети + разметка для поисковиков
+  const abs = 'https://dom-mc.ru/' + path;
+  try {
+    const pagePath = 'blog/' + href;
+    const page = await ghGet(env, pagePath);
+    if (page) {
+      let p = base64ToText(page.content);
+      p = p.replace(/(<img class="post-cover"[^>]*src=")[^"]*(")/, '$1../' + path + '$2');
+      p = p.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1' + abs + '$2');
+      p = p.replace(/(<meta name="twitter:image" content=")[^"]*(")/, '$1' + abs + '$2');
+      p = p.replace(/"image":\[[^\]]*\]/, '"image":["' + abs + '"]');
+      await ghPut(env, pagePath, textToBase64(p), 'Админка: обложка ' + href, page.sha);
+    }
+  } catch (e) { /* страница обновится позже */ }
+
+  await logAction(env, { id: 'admin', name: 'админка' }, 'blog.cover', 'blog:' + href, { path: path });
+  return json({ ok: true, href: href, cover: path, thumb: thumb }, 200, corsHeaders(request, env));
 }
 
 /* ---------- загрузка фото ---------- */

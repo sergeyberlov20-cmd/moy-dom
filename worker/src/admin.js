@@ -12,7 +12,7 @@ async function epoch(env) {
 }
 
 export async function adminLogoutAll(request, env) {
-  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
   const cur = await epoch(env);
   try { await env.KV.put('auth:epoch', String(cur + 1)); } catch (e) {
     return json({ ok: false, error: 'kv' }, 500, corsHeaders(request, env));
@@ -92,7 +92,8 @@ export async function adminVerify(request, env) {
     ts: Date.now(),
     ip: iph,
     ua: String(request.headers.get('User-Agent') || '').slice(0, 120),
-    epoch: await epoch(env)
+    epoch: await epoch(env),
+    role: 'owner'
   };
   await env.KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESSION_TTL });
   await logAction(env, { id: 'system', name: 'вход' }, 'auth.login', 'session', { ip: iph });
@@ -133,7 +134,28 @@ export async function adminLogout(request, env) {
 
 export async function adminMe(request, env) {
   const ok = await requireAdmin(request, env);
-  return json({ ok: ok }, ok ? 200 : 401, corsHeaders(request, env));
+  if (!ok) return json({ ok: false }, 401, corsHeaders(request, env));
+  const s = await sessionOf(request, env);
+  return json({ ok: true, role: (s && s.role) || 'owner' }, 200, corsHeaders(request, env));
+}
+
+/* Данные сессии из токена */
+async function sessionOf(request, env) {
+  const h = request.headers.get('Authorization') || '';
+  const m = h.match(/^Bearer\s+([a-f0-9]{16,64})$/i);
+  if (!m) return null;
+  const raw = await env.KV.get('sess:' + m[1]);
+  if (!raw) return null;
+  let s = null;
+  try { s = JSON.parse(raw); } catch (e) { return null; }
+  return (s && typeof s === 'object') ? s : null;
+}
+
+/* Только владелец: опасные операции (удаление, сотрудники, блог, медиа) */
+export async function requireOwner(request, env) {
+  if (!(await requireAdmin(request, env))) return false;
+  const s = await sessionOf(request, env);
+  return !!s && (!s.role || s.role === 'owner');
 }
 
 /* ---------- заявки ---------- */
