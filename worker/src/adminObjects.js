@@ -97,6 +97,34 @@ export async function doObjectRemove(env, id) {
   return { id: numId, title: r.title, left: r.left };
 }
 
+/* Сотрудник может менять только цену */
+export async function adminObjectPrice(request, env, requireAdmin) {
+  if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const id = Number(body && body.id);
+  const price = Math.max(0, Math.round(Number(body && body.price) || 0));
+  if (!id || !price) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const file = await ghGet(env, DATA);
+  if (!file) return json({ ok: false, error: 'no_data' }, 500, corsHeaders(request, env));
+
+  const js = JSON.parse(base64ToText(file.content));
+  const list = Array.isArray(js) ? js : js.objects;
+  const i = list.findIndex((o) => Number(o.id) === id);
+  if (i < 0) return json({ ok: false, error: 'not_found' }, 404, corsHeaders(request, env));
+
+  list[i].price = price;
+  await ghPut(env, DATA, textToBase64(JSON.stringify(js, null, 2) + '\n'),
+    'Админка: цена объекта #' + id + ' — ' + price, file.sha);
+
+  try { await saveObjectPage(env, list[i], list, 'Админка: цена объекта #' + id); } catch (e) {}
+  try { await pingIndexNow(['https://dom-mc.ru/objects/' + id + '.html', 'https://dom-mc.ru/catalog.html']); } catch (e) {}
+
+  await logAction(env, { id: 'admin', name: 'админка' }, 'object.price', 'object:' + id, { price: price });
+  return json({ ok: true, id: id, price: price }, 200, corsHeaders(request, env));
+}
+
 /* ---------- объекты ---------- */
 export async function adminObjectsList(request, env, requireAdmin) {
   if (!(await requireAdmin(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));

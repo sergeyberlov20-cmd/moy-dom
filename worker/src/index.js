@@ -14,7 +14,7 @@ import {
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin, requireOwner
 } from './admin.js';
 import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
-import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover, adminArticleGet, adminArticleSave, adminConfirmStatus } from './adminObjects.js';
+import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover, adminArticleGet, adminArticleSave, adminConfirmStatus, adminObjectPrice } from './adminObjects.js';
 
 const RT = [
   ['/api/status', 'GET', async (request, env) => json({
@@ -75,7 +75,8 @@ const RT = [
   ['/api/admin/report', 'GET', (r, e) => adminReport(r, e, requireAdmin)],
   ['/api/admin/audit', 'GET', (r, e) => adminAudit(r, e, requireOwner)],
   ['/api/admin/objects', 'GET', (r, e) => adminObjectsList(r, e, requireAdmin)],
-  ['/api/admin/object/save', 'POST', (r, e) => adminObjectSave(r, e, requireAdmin)],
+  ['/api/admin/object/save', 'POST', (r, e) => adminObjectSave(r, e, requireOwner)],
+  ['/api/admin/object/price', 'POST', (r, e) => adminObjectPrice(r, e, requireAdmin)],
   ['/api/admin/object/remove', 'POST', (r, e) => adminObjectRemove(r, e, requireOwner)],
   ['/api/admin/blog', 'GET', (r, e) => adminBlogList(r, e, requireAdmin)],
   ['/api/admin/blog/save', 'POST', (r, e) => adminBlogSave(r, e, requireOwner)],
