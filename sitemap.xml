@@ -398,12 +398,6 @@
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://dom-mc.ru/objects/39.html</loc>
-       <lastmod>2026-11-18T12:00:00+00:00</lastmod>
-       <changefreq>weekly</changefreq>
-       <priority>0.8000</priority>
-  </url>
-  <url>
        <loc>https://dom-mc.ru/objects/40.html</loc>
        <lastmod>2026-11-18T12:00:00+00:00</lastmod>
        <changefreq>weekly</changefreq>
@@ -434,18 +428,6 @@
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://dom-mc.ru/objects/45.html</loc>
-       <lastmod>2026-11-18T12:00:00+00:00</lastmod>
-       <changefreq>weekly</changefreq>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://dom-mc.ru/objects/46.html</loc>
-       <lastmod>2026-11-18T12:00:00+00:00</lastmod>
-       <changefreq>weekly</changefreq>
-       <priority>0.8000</priority>
-  </url>
-  <url>
        <loc>https://dom-mc.ru/objects/47.html</loc>
        <lastmod>2026-11-18T12:00:00+00:00</lastmod>
        <changefreq>weekly</changefreq>
@@ -465,12 +447,6 @@
   </url>
   <url>
        <loc>https://dom-mc.ru/objects/50.html</loc>
-       <lastmod>2026-11-18T12:00:00+00:00</lastmod>
-       <changefreq>weekly</changefreq>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://dom-mc.ru/objects/51.html</loc>
        <lastmod>2026-11-18T12:00:00+00:00</lastmod>
        <changefreq>weekly</changefreq>
        <priority>0.8000</priority>
