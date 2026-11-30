@@ -248,7 +248,7 @@ Telegram-бота, панель заявок и автоматизацию. Об
 
 **Воркер**:
 ```powershell
-cd C:\Users\nice\Desktop\moy-dom-repo\worker
+cd C:\Users\nice\Desktop\moy-dom\site\worker
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 ```
 Скрипт загружает секреты из `.dev.vars` и деплоит. Проверка токена GitHub — `.\check-token.ps1`.

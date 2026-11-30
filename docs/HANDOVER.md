@@ -2,6 +2,17 @@
 
 Короткая шпаргалка: что кому передать и в каком порядке, чтобы сайт не упал.
 
+## Структура проекта на ПК
+
+```
+C:\Users\nice\Desktop\moy-dom\
+├─ src\      исходники: HTML/CSS/JS, сборщик (tools\), парсер (_gen\), воркер
+├─ site\     опубликованный сайт — это git-репозиторий (его и пушим на GitHub)
+└─ photos\   архив фото объектов, которых нет в репозитории
+```
+
+Сборка: из `src\` → `node tools\build.js --publish` → результат в `site\` → `git push`.
+
 ## Из чего состоит проект
 
 | Часть | Где живёт | Что нужно передать |
@@ -9,14 +20,14 @@
 | Домен `dom-mc.ru` | регистратор SpaceWeb (NS `ns*.spaceweb.*`) | доступ к панели домена |
 | Сайт (HTML/CSS/JS, фото) | GitHub Pages, репозиторий `sergeyberlov20-cmd/moy-dom` | доступ к репозиторию (или перенос) |
 | API, админка, бот | Cloudflare Worker `moydom-leads` + база D1 `moydom` + KV | аккаунт Cloudflare (или новый аккаунт) |
-| Исходники и сборка | папка `C:\Users\nice\Desktop\moy-dom-src` | архив папки целиком |
+| Исходники и сборка | папка `C:\Users\nice\Desktop\moy-dom\src` | архив папки целиком |
 | Telegram-бот | @BotFather (токен в секретах воркера) | новый бот у клиента + токен |
 | Аналитика | Яндекс.Метрика, счётчик **114748064** | гостевой доступ |
 | Поиск | Яндекс.Вебмастер, Google Search Console | гостевой доступ |
 
 ## Что обязательно отдать
 
-1. **Папку исходников** `C:\Users\nice\Desktop\moy-dom-src` (без `worker\node_modules` — ставится заново).
+1. **Папку исходников** `C:\Users\nice\Desktop\moy-dom\src` (без `worker\node_modules` — ставится заново).
    Внутри важное:
    - `tools/build.js` — сборщик, `tools/key.txt` — **ключ подписи сборки** (без него нельзя проверить подлинность сборки);
    - `_gen/` — парсер Telegram и служебные скрипты (работают только на ПК);
@@ -53,7 +64,7 @@
 6. **Код сайта**: в `js/api.js`, `js/site-reviews.js`, `admin/app.js` заменить адрес воркера (`WORKER`) на новый; пересобрать:
    ```
    node tools\build.js --publish
-   cd ..\moy-dom-repo && git add -A && git commit -m "новый адрес API" && git push
+   cd ..\site && git add -A && git commit -m "новый адрес API" && git push
    ```
 7. **Проверка** (см. чек-лист ниже).
 
@@ -62,22 +73,22 @@
 ```
 # 1. Сайт
 git clone https://github.com/sergeyberlov20-cmd/moy-dom.git moy-dom-backup
-# или архив папки moy-dom-src
+# или архив папки moy-dom\src
 
 # 2. База заявок (D1)
-cd moy-dom-src\worker
+cd moy-dom\src\worker
 npx wrangler d1 export moydom --remote --output=moydom-backup.sql
 
 # 3. Фото из админки (живут только в репозитории)
 #    images\uploads  +  js\data.json
 ```
 
-Дополнительно: ZIP папки `moy-dom-src`, любая копия `Desktop\moy-dom-backups\*.zip`.
+Дополнительно: ZIP папки `moy-dom\src`, любая копия `Desktop\moy-dom-backups\*.zip`.
 
 ## Чек-лист после передачи
 
 - [ ] `https://dom-mc.ru/` открывается, замок HTTPS, `/services/`, `/objects/<id>.html`
-- [ ] `node tools\verify.js ..\moy-dom-repo` → «OK: сборка целая и подпись верная»
+- [ ] `node tools\verify.js ..\site` → «OK: сборка целая и подпись верная»
 - [ ] админка `https://dom-mc.ru/admin/`: код приходит в Telegram, заявки видны
 - [ ] форма на `/contacts.html` → заявка приходит в бота
 - [ ] отзывы на сайте отправляются и появляются

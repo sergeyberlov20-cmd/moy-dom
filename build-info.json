@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-30T15:56:19.277Z",
- "version": "va4403886",
+ "builtAt": "2026-11-30T16:14:09.006Z",
+ "version": "vdd127025",
  "files": 756,
- "hash": "4cc8e763c70b1ca62d1c954b3a75ff9ef4b602d64a0dfacad63458a6bce6aa1d",
+ "hash": "be85359b23c9e0e08f84da7e07cea863cad3a370342064972be7f19cf02a4ab4",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -33,8 +33,8 @@
   "css/fonts.css": "4a117b8c8ace94d83a10790a632b9109a5b39bdf7c9d6d20c4e4298f7125285e",
   "css/style.css": "a46030bc27a3ea13640a47c8f0dce1ba3d501adca05859612b527cd4d1b1398b",
   "docs/address-policy.md": "b6e0a2f8e734f0dd762f55aada80617a37d65ad8b976ed3c0ff202ddf22a0f0f",
-  "docs/HANDOVER.md": "28dc2d81853c87b7e9eb493b55a3bb16a2f9572eea43431d3b6d13426883a4c7",
-  "docs/OVERVIEW.md": "3cbba65220fd334f50d5495c42d6a55610cd1ee40c24aea9532bc8fb01cd1b64",
+  "docs/HANDOVER.md": "0c942c758fbf77b286c444dab54b9c7f9c5a3a1065c14cc032731c128418b84d",
+  "docs/OVERVIEW.md": "5d8264204e41b42c1e4a3549e012a494c131b59ecf323241fd8889e6bfc7f7ce",
   "docs/README-BUILD.md": "9e6387acfd51200ee98fc1ea070cff2d2ae411a6935a3eb27c3ecd349819a360",
   "favorites.html": "afeb1f8bbb212609d04be39109c54ed1fb8d65d17e4ecdb046a89f043c828890",
   "fonts/inter-var-cyrillic-ext.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
@@ -726,7 +726,7 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "d6437cd3f64bd085c0dd51b50da422c2b6ca8566ea53cc59b333789ae001c1ea",
-  "sw.js": "3031b88a384ddf49c853bd8f5f8e549013013ddd9b253dbdb6a497f3e33f24b6",
+  "sw.js": "622b6da3f5ff5073d69a874ae899bfa559863bfc63678b0088124938cf92aa65",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
   "worker/migrations/2026-11-28-site-reviews.sql": "b6f3bdbd6b2f6e081e4a8a28c04d362dd3905d925bb167f8d35678887c82a14a",
@@ -762,5 +762,5 @@
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "8b6fdddd2c71f1e043b25fced2cb6aa40aa019d9ae3518ff6d2cc084ce8d4976"
+ "signature": "0d13174b91e125e54272185e66aea4346d876bdb10323e6619c5fa0cc1a2f2ca"
 }
