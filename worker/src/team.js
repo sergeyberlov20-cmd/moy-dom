@@ -141,6 +141,11 @@ export async function adminStaffInvite(request, env, requireOwner) {
   const staffId = clean(body && body.id, 40);
   const offer = String((body && body.offer) || '').slice(0, 1200);
 
+  // уже привязан к Telegram — приглашение не требуется
+  if (staffId && /^\d{5,20}$/.test(staffId)) {
+    return json({ ok: false, error: 'already_bound', hint: 'Сотрудник уже привязан к Telegram — вход в панель доступен.' }, 409, corsHeaders(request, env));
+  }
+
   const code = await createStaffInvite(env, { staffId: staffId, name: name, role: role, offer: offer }, 'admin');
   const bot = env.BOT_USERNAME || 'MoyDom_Mariupol_bot';
 
