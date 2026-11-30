@@ -1,7 +1,8 @@
 /**
  * Команда: сотрудники, ответственные в заявках, журнал действий, отчёты.
  */
-import { json, clean, corsHeaders, readJson } from './lib.js';
+import { json, clean, corsHeaders, readJson, tgSend } from './lib.js';
+import { createStaffInvite } from './invite.js';
 
 const ROLES = ['owner', 'manager', 'editor'];
 
@@ -125,6 +126,68 @@ export async function adminStaff(request, env, requireAdmin) {
 
   await logAction(env, { id: 'admin', name: 'админка' }, 'staff.save', 'staff:' + id, { name, role, active });
   return json({ ok: true, staff: await staffList(env) }, 200, corsHeaders(request, env));
+}
+
+/* ---------- персональное приглашение сотрудника ---------- */
+export async function adminStaffInvite(request, env, requireOwner) {
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const name = clean(body && body.name, 80);
+  if (!name) return json({ ok: false, error: 'bad_request' }, 400, corsHeaders(request, env));
+
+  const role = clean(body && body.role, 20) === 'editor' ? 'editor' : 'manager';
+  const staffId = clean(body && body.id, 40);
+  const offer = String((body && body.offer) || '').slice(0, 1200);
+
+  const code = await createStaffInvite(env, { staffId: staffId, name: name, role: role, offer: offer }, 'admin');
+  const bot = env.BOT_USERNAME || 'MoyDom_Mariupol_bot';
+
+  return json({
+    ok: true,
+    code: code,
+    name: name,
+    role: role,
+    offer: offer,
+    link_tg: 'https://t.me/' + bot + '?start=inv_' + code,
+    link_web: 'https://dom-mc.ru/admin/join.html?c=' + code,
+    ttl_hours: 168
+  }, 200, corsHeaders(request, env));
+}
+
+/**
+ * Отправить приглашение человеку прямо в Telegram (если известен его Telegram ID).
+ * Тело: { to: '123456789', text: '...' }
+ */
+export async function adminStaffSend(request, env, requireOwner) {
+  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, corsHeaders(request, env));
+
+  const body = await readJson(request);
+  const to = clean(body && body.to, 40);
+  const text = String((body && body.text) || '').slice(0, 3500);
+
+  if (!to) return json({ ok: false, error: 'no_tg', hint: 'У сотрудника нет Telegram ID — отправьте ссылку вручную.' }, 400, corsHeaders(request, env));
+  if (!/^\d{5,20}$/.test(to)) return json({ ok: false, error: 'bad_tg', hint: 'Telegram ID должен быть числом.' }, 400, corsHeaders(request, env));
+  if (!text.trim()) return json({ ok: false, error: 'empty' }, 400, corsHeaders(request, env));
+
+  const r = await tgSend(env, to, text);
+  if (!r || !r.ok) {
+    // текст мог содержать символы, ломающие HTML-разметку — пробуем без неё
+    let plain = null;
+    try {
+      plain = await tgSend(env, to, text.replace(/[<>&]/g, function (ch) {
+        return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&amp;';
+      }));
+    } catch (e) { plain = null; }
+    if (!plain || !plain.ok) {
+      return json({ ok: false, error: 'tg_failed', hint: 'Telegram не принял сообщение: человек ещё не писал боту.' }, 502, corsHeaders(request, env));
+    }
+  }
+
+  await logAction(env, { id: 'admin', name: 'админка' }, 'staff.send', 'tg:' + to, {});
+  return json({ ok: true }, 200, corsHeaders(request, env));
 }
 
 export async function adminLeadAssign(request, env, requireAdmin) {

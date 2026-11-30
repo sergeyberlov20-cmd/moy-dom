@@ -13,7 +13,7 @@ import {
   adminLogin, adminVerify, adminLogout, adminLogoutAll, adminMe,
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin, requireOwner
 } from './admin.js';
-import { adminStaff, adminLeadAssign, adminReport, adminAudit } from './team.js';
+import { adminStaff, adminStaffInvite, adminStaffSend, adminLeadAssign, adminReport, adminAudit } from './team.js';
 import { adminObjectsList, adminObjectSave, adminObjectRemove, adminBlogList, adminBlogSave, adminUpload, adminObjectPhoto, adminBlogCover, adminArticleGet, adminArticleSave, adminConfirmStatus, adminObjectPrice, adminObjectCreate, adminBlogCreate } from './adminObjects.js';
 
 const RT = [
@@ -69,6 +69,8 @@ const RT = [
   ['/api/admin/stats', 'GET', adminStats],
   ['/api/admin/botstats', 'GET', adminBotStats],
   ['/api/admin/export', 'GET', adminExport],
+  ['/api/admin/staff/invite', 'POST', (r, e) => adminStaffInvite(r, e, requireOwner)],
+  ['/api/admin/staff/send', 'POST', (r, e) => adminStaffSend(r, e, requireOwner)],
   ['/api/admin/staff', 'GET', (r, e) => adminStaff(r, e, requireAdmin)],
   ['/api/admin/staff', 'POST', (r, e) => adminStaff(r, e, requireOwner)],
   ['/api/admin/lead/assign', 'POST', (r, e) => adminLeadAssign(r, e, requireAdmin)],

@@ -3,7 +3,7 @@ import { startAdd, handleAddCallback, handleAddMessage, dropState } from './add.
 import { startPost, handlePostCallback, isPosting, dropPostState } from './post.js';
 import { handlePostMessage } from './post_steps.js';
 import { handleSiteReviewCallback, siteReviewsPending } from './siteReviews.js';
-import { createInvite, acceptInvite } from './invite.js';
+import { createInvite, createStaffInvite, acceptInvite } from './invite.js';
 import { updateYandexReviews } from './reviews.js';
 import { setObjectPrice, removeObjectFromCatalog, loadCatalog, ghGet, ghPut, ghDelete, textToBase64, base64ToText } from './github.js';
 import { saveObjectPage, pingIndexNow } from './objectrender.js';
@@ -369,10 +369,18 @@ export async function handleTelegram(request, env) {
     if (im) {
       const res = await acceptInvite(env, im[1], fromId);
       if (res.ok) {
+        var staffLine = res.bound
+          ? '\n\n👤 Вы привязаны как <b>' + (res.name || 'сотрудник') + '</b> · роль: <b>' + (res.role || 'manager') + '</b>.\nТеперь можно брать заявки в панели и в боте.'
+          : '';
+        // персональное предложение от владельца — приходит отдельным сообщением
+        if (res.offer) {
+          await tgSend(env, msg.chat.id, '💬 <b>Персонально для вас</b>\n\n' + esc(res.offer));
+        }
         await tgSend(env, msg.chat.id,
           '✅ <b>Доступ открыт</b>\n\n' +
           'Здравствуйте! Теперь вам доступны заявки с сайта, каталог и блог.\n' +
-          'Код для входа в панель заявок будет приходить сюда же.\n\n' +
+          'Код для входа в панель заявок будет приходить сюда же.' +
+          staffLine + '\n\n' +
           'Кнопки внизу — меню.', MAIN_KB);
       } else {
         await tgSend(env, msg.chat.id,
@@ -918,6 +926,24 @@ export async function handleTelegram(request, env) {
       await tgSend(env, msg.chat.id, '⛔ Ссылки-приглашения создаёт только владелец аккаунта.');
       return new Response('ok');
     }
+
+    // /invite Имя Фамилия — персональное приглашение сотрудника (привязка к записи в админке)
+    const inviteName = String(msg.text || '').replace(/^\/invite(@\w+)?\s*/i, '').trim();
+    if (inviteName) {
+      const staffCode = await createStaffInvite(env, { staffId: '', name: inviteName.slice(0, 80), role: 'manager' }, fromId);
+      const botName = env.BOT_USERNAME || 'MoyDom_Mariupol_bot';
+      const staffLink = 'https://t.me/' + botName + '?start=inv_' + staffCode;
+      await tgSend(env, msg.chat.id,
+        '👤 <b>Персональное приглашение</b>\n\n' +
+        'Кому: <b>' + inviteName + '</b>\nРоль: manager (без прав владельца)\n' +
+        'Код: <code>' + staffCode + '</code> — действует 7 дней, одноразовый.\n\n' +
+        'Отправьте человеку ссылку ниже. Он нажмёт Start — и привяжется к своей записи в админке.',
+        {
+          inline_keyboard: [[{ text: '📨 Отправить приглашение', url: 'https://t.me/share/url?url=' + encodeURIComponent(staffLink) + '&text=' + encodeURIComponent('Доступ к админке агентства «Мой Дом»') }]]
+        });
+      return new Response('ok');
+    }
+
     const code = await createInvite(env, fromId);
     const botUser = env.BOT_USERNAME || 'MoyDom_Mariupol_bot';
     const tgLink = 'https://t.me/' + botUser + '?start=inv_' + code;

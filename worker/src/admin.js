@@ -1,4 +1,4 @@
-import { json, clean, corsHeaders, randomHex, ipHash, rateLimited, readJson, tgSend, allAdminIds, STATUSES } from './lib.js';
+import { json, clean, corsHeaders, randomHex, ipHash, rateLimited, readJson, tgSend, allAdminIds, adminIds, STATUSES } from './lib.js';
 import { metrikaSummary } from './remind.js';
 import { logAction } from './team.js';
 
@@ -38,12 +38,19 @@ export async function adminLogin(request, env) {
     return json({ ok: false, error: 'not_configured' }, 503, corsHeaders(request, env));
   }
 
-  const code = String(Math.floor(100000 + Math.random() * 900000));
-  // код привязан к IP и живёт 3 минуты
-  await env.KV.put('otp:' + code, JSON.stringify({ ip: iph, ts: Date.now() }), { expirationTtl: CODE_TTL });
-
+  // Каждому админу — свой код: при входе понятно, кто именно вошёл (владелец или сотрудник),
+  // и сотрудник получает панель без прав владельца.
+  const used = {};
   let sent = 0;
   for (const a of admins) {
+    let code = '';
+    for (let i = 0; i < 20; i++) {
+      code = String(Math.floor(100000 + Math.random() * 900000));
+      if (!used[code]) break;
+    }
+    used[code] = 1;
+    // код привязан к IP и живёт 3 минуты
+    await env.KV.put('otp:' + code, JSON.stringify({ ip: iph, ts: Date.now(), uid: String(a) }), { expirationTtl: CODE_TTL });
     const r = await tgSend(env, a, '🔐 <b>Код входа в админку</b>\n<code>' + code + '</code>\n\nДействует 3 минуты, только с того же интернета. Если это не вы — игнорируйте.');
     if (r && r.ok) sent++;
   }
@@ -87,13 +94,26 @@ export async function adminVerify(request, env) {
   await env.KV.delete('otp:' + code);
   try { await env.KV.delete(failKey); } catch (e) {}
 
+  // Роль зависит от того, чей код ввели: владелец — полные права, сотрудник — панель без рута.
+  const uid = meta && meta.uid ? String(meta.uid) : '';
+  let role = 'owner';
+  if (uid) {
+    role = adminIds(env).indexOf(uid) >= 0 ? 'owner' : 'staff';
+    if (role !== 'owner') {
+      try {
+        const row = await env.DB.prepare('SELECT role FROM staff WHERE id = ?').bind(uid).first();
+        if (row && row.role) role = row.role === 'owner' ? 'manager' : String(row.role);
+      } catch (e) { /* база недоступна — остаётся staff */ }
+    }
+  }
+
   const token = randomHex(24);
   const sess = {
     ts: Date.now(),
     ip: iph,
     ua: String(request.headers.get('User-Agent') || '').slice(0, 120),
     epoch: await epoch(env),
-    role: 'owner'
+    role: role
   };
   await env.KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESSION_TTL });
   await logAction(env, { id: 'system', name: 'вход' }, 'auth.login', 'session', { ip: iph });
