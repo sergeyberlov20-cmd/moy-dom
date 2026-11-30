@@ -11,16 +11,6 @@ async function epoch(env) {
   try { return Number(await env.KV.get('auth:epoch')) || 1; } catch (e) { return 1; }
 }
 
-export async function adminLogoutAll(request, env) {
-  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
-  const cur = await epoch(env);
-  try { await env.KV.put('auth:epoch', String(cur + 1)); } catch (e) {
-    return json({ ok: false, error: 'kv' }, 500, corsHeaders(request, env));
-  }
-  await logAction(env, { id: 'admin', name: 'админка' }, 'auth.logout_all', 'sessions', { epoch: cur + 1 });
-  return json({ ok: true }, 200, corsHeaders(request, env));
-}
-
 /* ---------- вход по одноразовому коду из бота ---------- */
 export async function adminLogin(request, env) {
   const iph = await ipHash(request, env);
@@ -140,7 +130,7 @@ export async function requireAdmin(request, env) {
   if (!s || typeof s !== 'object') return false; // сессии без метаданных не принимаем
 
   const cur = await epoch(env);
-  if (Number(s.epoch || 1) !== cur) return false; // «выйти везде» обнулил сессии
+  if (Number(s.epoch || 1) !== cur) return false; // сессии старого поколения недействительны
 
   return true;
 }

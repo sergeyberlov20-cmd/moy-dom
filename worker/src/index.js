@@ -10,7 +10,7 @@ import { handleSiteReview, handleSiteReviewsGet } from './siteReviews.js';
 import { redeemInviteForPanel } from './invite.js';
 import { ghDiag } from './diag.js';
 import {
-  adminLogin, adminVerify, adminLogout, adminLogoutAll, adminMe,
+  adminLogin, adminVerify, adminLogout, adminMe,
   adminLeads, adminUpdateLead, adminStats, adminExport, adminBotStats, requireAdmin, requireOwner
 } from './admin.js';
 import { adminStaff, adminStaffInvite, adminStaffSend, adminLeadAssign, adminReport, adminAudit } from './team.js';
@@ -62,7 +62,6 @@ const RT = [
   ['/api/admin/login', 'POST', adminLogin],
   ['/api/admin/verify', 'POST', adminVerify],
   ['/api/admin/logout', 'POST', adminLogout],
-  ['/api/admin/logout-all', 'POST', adminLogoutAll],
   ['/api/admin/me', 'GET', adminMe],
   ['/api/admin/leads', 'GET', adminLeads],
   ['/api/admin/lead', 'POST', adminUpdateLead],
