@@ -674,7 +674,7 @@ export async function handleTelegram(request, env) {
   }
 
   if (cmd === '/price') {
-    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Менять цену может только владелец.'); return new Response('ok'); }
+    if (!(await isAllowedAdmin(env, fromId))) { await tgSend(env, msg.chat.id, '⛔ Нет доступа. Попросите владельца выдать доступ.'); return new Response('ok'); }
     const id = Number(arg);
     const price = Number(parts[2]);
     if (!id || !price || price < 1000) {
@@ -743,7 +743,7 @@ export async function handleTelegram(request, env) {
 
   /* ✏️ Редактирование объекта */
   if (cmd === '/edit') {
-    if (!isAdmin(env, fromId)) { await tgSend(env, msg.chat.id, '⛔ Редактирование доступно только владельцу.'); return new Response('ok'); }
+    if (!(await isAllowedAdmin(env, fromId))) { await tgSend(env, msg.chat.id, '⛔ Нет доступа. Попросите владельца выдать доступ.'); return new Response('ok'); }
     if (String(arg).toLowerCase() === 'list') {
       const list = await loadCatalog(env);
       const items = list.slice().sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 10);

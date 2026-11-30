@@ -126,8 +126,8 @@ export async function adminObjectPrice(request, env, requireAdmin) {
 }
 
 /* ---------- создание объекта ---------- */
-export async function adminObjectCreate(request, env, requireOwner) {
-  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+export async function adminObjectCreate(request, env, requireAccess) {
+  if (!(await requireAccess(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
 
   const body = await readJson(request);
   const title = clean(body && body.title, 140);
@@ -431,8 +431,8 @@ async function buildArticle(env, p) {
   return s;
 }
 
-export async function adminBlogCreate(request, env, requireOwner) {
-  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+export async function adminBlogCreate(request, env, requireAccess) {
+  if (!(await requireAccess(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
 
   const body = await readJson(request);
   const title = clean(body && body.title, 160);
@@ -528,8 +528,8 @@ export async function adminArticleGet(request, env, requireAdmin) {
   return json({ ok: true, href: href, body: cut ? html.slice(cut.innerStart, cut.innerEnd) : '' }, 200, corsHeaders(request, env));
 }
 
-export async function adminArticleSave(request, env, requireOwner) {
-  if (!(await requireOwner(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
+export async function adminArticleSave(request, env, requireAccess) {
+  if (!(await requireAccess(request, env))) return json({ ok: false, error: 'auth' }, 401, corsHeaders(request, env));
 
   const body = await readJson(request);
   const href = clean(body && body.href, 120);
