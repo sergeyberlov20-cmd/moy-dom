@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-30T22:36:19.312Z",
- "version": "vfe228b42",
+ "builtAt": "2026-11-30T22:38:51.817Z",
+ "version": "v2e15ac59",
  "files": 756,
- "hash": "e8c6bd0dc026be75bfd0f6bed7b2dd167e6e4bd80cac06979be77dea0b9d6322",
+ "hash": "ddd823974eab9dc86115ea410a86b92688c0a0c13ff961d09af68b80a38cc08b",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -323,10 +323,10 @@
   "images/blog/tg-3568.webp": "20b7e3019f82c56075855a515d88c2695d2e453a5cf450ad65f9ede0ebd352ad",
   "images/favicon-32.png": "3841aedd7b057caca8ea73b1f3d1472c0300db6b7e72606da4f4c86f7d48da5c",
   "images/hero-bg.webp": "568cf6f81737e072b7e1f641d6562a672824b2cf551dbe55132a455d9d793c88",
-  "images/icon-192-maskable.png": "e8b4b89a0874e6f3f978b9b7061e902329dd6f82f328efeda9d461c5925d6657",
-  "images/icon-192.png": "de917cbef45b4883a4e0158d90711effcfe805dcf3a6a322d3e58840227e2051",
-  "images/icon-512-maskable.png": "7500716e6742e3024dc876b21442ccbdf583f8e8475faeeab359fee75a4ad364",
-  "images/icon-512.png": "670cb0556d3089615cc67b16490c725817837cb0b1d3b116e2ebd4505b953042",
+  "images/icon-192-maskable.png": "dc23a6aa7c0150ba09ccb966d5998e08d4ce016183be2e0b51ff3a72bfadc311",
+  "images/icon-192.png": "e331052423b95fe99f91124b4876d18eaf7f7c733161994b23b8cd75c8e6feca",
+  "images/icon-512-maskable.png": "b99916d815cb137672b8ef41e15485111afb5a0d9dcad09e3f40247f50863ef3",
+  "images/icon-512.png": "00b74e601bc9c210e2d95b8eb7e68d28e4e073210d3a8c4ab2a933bdd200460e",
   "images/logo.png": "8095e16d36183e7aa6c63204bf852dde349394f2e0942a254240f8234a3d3b91",
   "images/logo.webp": "09af05cc2ab7630ed822e0e8a54dda226de5e0d60752703605e6aea9e263c35f",
   "images/max-logo.png": "3fc657d8c168eb6f17435b72e21aa803985ff9d94b483594f52232ede4ea96b4",
@@ -726,7 +726,7 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "8571bbcd677af1024035be0ade86e1af4603716dff4a7fe638e638bc6038b4f1",
-  "sw.js": "bd5f289a9037f6eae580e7aa122032a5eff6407348f97aff130c190eb7595d1c",
+  "sw.js": "b2821f96d1598ac8857d0d77aae2c2a794a5c5afb4a05bcbd11957175c73f9a3",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
   "worker/migrations/2026-11-28-site-reviews.sql": "b6f3bdbd6b2f6e081e4a8a28c04d362dd3905d925bb167f8d35678887c82a14a",
@@ -762,5 +762,5 @@
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "7d1eb8504660c38e4554d87ab382e582bacd71493da538db50eb5ca9c7e81c7b"
+ "signature": "0de07e17405da9110fd0bc0c6b3ef386a8caa1643034377ab9fa9c17ed8398b6"
 }
