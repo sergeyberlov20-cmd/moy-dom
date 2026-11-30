@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-30T21:54:04.322Z",
- "version": "v2d7b25d0",
+ "builtAt": "2026-11-30T22:05:04.355Z",
+ "version": "v165bf834",
  "files": 756,
- "hash": "f737155e0bfedfc31a1f3180723331cc752f15acb40188101b6873e21d67cb5f",
+ "hash": "46d16872b1cab93cf1cab04260a479ccb9864d387a84066279751cc203f130f3",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -628,7 +628,7 @@
   "images/thumb/partners/8.webp": "0499b26e10399ae8c6c3062a0e21e685c410a9d3a179e386eadc5bdb4acecbbf",
   "images/thumb/partners/9.webp": "39499a10f385498193dcb90557f30a7cbdd195846635c7195440005194daee7e",
   "images/vk-logo.png": "25dfe61842345c39cb13beeee5b921cfe1c16b5f774067416728f8046c56f925",
-  "index.html": "a3e3bba188b9e56d371aa67e5b9c077cac16a416bbed57ffcae9018cd5ab1131",
+  "index.html": "148e0b554ffe8b4aa161497117f0af9a9ab9c2495b9b5d8a0c17a3fe7181cedd",
   "js/address.js": "134c6c95c0a4b6f559a75f4da2ddf641632ef27ace9bf0e9c05da799bfcaf544",
   "js/api.js": "642b7484032a124ad75d6d84d4d0db698d8a7598d35bab2be51c16052e1fa201",
   "js/chips.js": "8aeb37ba6de1b8dcf1bee5f016555487883f001068e6578ed3134c28c7aa5988",
@@ -726,7 +726,7 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "d9163b3ae95697b46d84cbd2cd28fdd71d97e42b97a059cfa79d6e0af9d8c74c",
-  "sw.js": "8b6ccbb6800490c1b8f5431965e36be583805c1bdf8bd395d87642cfbd854c82",
+  "sw.js": "0a1e50fe079e97a74c87359df0c858bfc192893723bdb0d081dbf4e6b7b05d18",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
   "worker/migrations/2026-11-28-site-reviews.sql": "b6f3bdbd6b2f6e081e4a8a28c04d362dd3905d925bb167f8d35678887c82a14a",
@@ -762,5 +762,5 @@
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "543cde42a29baf941a319084043ddbbd5e48dc62904cf0d381b648382b82a2ff"
+ "signature": "0506f95557be5d8bbe4b8b911bc5c864518bd9cdc6273baf0b6e81a7050e8c38"
 }
