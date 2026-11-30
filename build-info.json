@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-30T03:39:51.127Z",
- "version": "vd5996e9b",
- "files": 754,
- "hash": "3d84b67786cb8d02d8e7bb01d14648db169bac785c0470f679761b6f625d779c",
+ "builtAt": "2026-11-30T15:44:04.908Z",
+ "version": "v651c5a5f",
+ "files": 755,
+ "hash": "a102e46837b3792505b0f1fdb55871f34bcff7ba83bfb845efc1ab706e0a3c24",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -32,6 +32,9 @@
   "contacts.html": "5d803eee03bcff826f12ceb2e3e19664f00605085ae2530874354ab2d7f2dbb2",
   "css/fonts.css": "4a117b8c8ace94d83a10790a632b9109a5b39bdf7c9d6d20c4e4298f7125285e",
   "css/style.css": "a46030bc27a3ea13640a47c8f0dce1ba3d501adca05859612b527cd4d1b1398b",
+  "docs/address-policy.md": "b6e0a2f8e734f0dd762f55aada80617a37d65ad8b976ed3c0ff202ddf22a0f0f",
+  "docs/OVERVIEW.md": "3cbba65220fd334f50d5495c42d6a55610cd1ee40c24aea9532bc8fb01cd1b64",
+  "docs/README-BUILD.md": "9e6387acfd51200ee98fc1ea070cff2d2ae411a6935a3eb27c3ecd349819a360",
   "favorites.html": "afeb1f8bbb212609d04be39109c54ed1fb8d65d17e4ecdb046a89f043c828890",
   "fonts/inter-var-cyrillic-ext.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
   "fonts/inter-var-cyrillic.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
@@ -709,7 +712,6 @@
   "rayony/oblast.html": "f2442a6bafb446821a1779d2583734ad8da39f9b7187bf78a7847f98bb75bc40",
   "rayony/ordzhonikidzevsky.html": "c85172cb78fa32254a8297164a3ae65b2e7c7ce391f1b466c1da117ed810fb68",
   "rayony/primorsky.html": "4ade3eb5f7793d97369f436e825a165788e1fd44b50bbe2d4799e5e6be9a30f5",
-  "README-BUILD.md": "9e6387acfd51200ee98fc1ea070cff2d2ae411a6935a3eb27c3ecd349819a360",
   "reviews/index.html": "cad8019d12deb4843450fdcc493b81bc457b5adc0e22bf15c49021ec3b95981b",
   "robots.txt": "9172aed7b9c935f7b8886292df2bce99500c77dd8fb45274139fbae27de0040f",
   "services/index.html": "4bf9cc675fad2277103c7d50062e3cd07bf4ac7b04821695bc426ac510dd41de",
@@ -723,8 +725,7 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "d6437cd3f64bd085c0dd51b50da422c2b6ca8566ea53cc59b333789ae001c1ea",
-  "sw.js": "c6503857ddf58d65f96ee7294fd8d5d6217bc6c7b6154292544aae28e98931e7",
-  "worker/.wrangler/cache/wrangler-account.json": "b5a4fb3f9526fc6327e1cbeaed45c5291756d6ee9cf8974c0f098105eaf2aeb0",
+  "sw.js": "c9a4588b558c873bc989963feffcb365f194b960236732620362c4351a655951",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
   "worker/migrations/2026-11-28-site-reviews.sql": "b6f3bdbd6b2f6e081e4a8a28c04d362dd3905d925bb167f8d35678887c82a14a",
@@ -760,5 +761,5 @@
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
   "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
  },
- "signature": "4663b4f0629b9d75e2b5ccde2a9adbe7d7c2f6a636e76b5fecb6fc6a9f5deb11"
+ "signature": "d4b621c5125d7f687b08af9fc4b6446eb788afcd82a51b25507fb0265f423f0c"
 }
