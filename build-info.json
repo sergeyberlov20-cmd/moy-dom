@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-11-30T22:05:04.355Z",
- "version": "v165bf834",
+ "builtAt": "2026-11-30T22:12:42.896Z",
+ "version": "vfb7bf38d",
  "files": 756,
- "hash": "46d16872b1cab93cf1cab04260a479ccb9864d387a84066279751cc203f130f3",
+ "hash": "155f8f665802a19098f4ab5a531f56e849efa9ea0e38be4da8cab957e62af703",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -726,7 +726,7 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "d9163b3ae95697b46d84cbd2cd28fdd71d97e42b97a059cfa79d6e0af9d8c74c",
-  "sw.js": "0a1e50fe079e97a74c87359df0c858bfc192893723bdb0d081dbf4e6b7b05d18",
+  "sw.js": "7f34a2dec8831a1737a9cc2369acdd34f0d08285f4dddaa19b985340a0ded449",
   "worker/check-token.ps1": "111ba0cf6c92675d263a0bd9f2b3353296021a175bf4bb630bc9e09edb4dd027",
   "worker/deploy.ps1": "fe74beafad400a0ec66a45de68d46b9ba121202a7687a1ad0e73eb1d0a6eda65",
   "worker/migrations/2026-11-28-site-reviews.sql": "b6f3bdbd6b2f6e081e4a8a28c04d362dd3905d925bb167f8d35678887c82a14a",
@@ -760,7 +760,7 @@
   "worker/templates/article.html": "102288fb247dfa1e332529d1f3ac3977d8e7bfd2297e13bec9fb4f0382657f61",
   "worker/templates/object.html": "899d60b7e5919a4b91e683920b9bb440a4dd4d895796c9cf61344b3d6a37cc87",
   "worker/wrangler.toml": "ebfcea669bba823cc423689449043c449ffd18e7b570e563b5935649475dcb10",
-  "yandex_578a34d4fb2453a1.html": "2896cde629718e4846ef86fa7daf930bd3855a34789e541eaa7fe4c209c1ed58"
+  "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "0506f95557be5d8bbe4b8b911bc5c864518bd9cdc6273baf0b6e81a7050e8c38"
+ "signature": "3c21868fe2507ef724f07388ad35b73d73747660035a0ad7078984380ee699aa"
 }
