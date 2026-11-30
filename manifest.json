@@ -5,7 +5,7 @@
   "description": "Недвижимость в Мариуполе: каталог квартир и домов, услуги агентства, новости рынка.",
   "lang": "ru",
   "dir": "ltr",
-  "start_url": "./?utm_source=pwa",
+  "start_url": "./",
   "scope": "./",
   "display": "minimal-ui",
   "display_override": ["minimal-ui", "browser"],
