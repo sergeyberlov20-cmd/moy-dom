@@ -1,17 +1,17 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-05T22:29:18.104Z",
- "version": "vee420a70",
+ "builtAt": "2026-12-05T22:37:06.754Z",
+ "version": "vdd051a1b",
  "files": 723,
- "hash": "201f964a80e31d24aa21efa9ec3b2596717002b9b28ae5e9108de88ceec5dec8",
+ "hash": "d34f79ae84f873ce8d1bbea9e858e5206df7db0366837262b4caa65f23495e36",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
   "9f2a7c1e5b8d4a6c3e0f1b2a3c4d5e6f.txt": "27c93cf364dd15195ca1eea17aaacd34dd61227e188ffa3eb0bece28ad4a0efd",
   "about.html": "704aa903e2b3442d89a3dccf05f61056af63a0c0377b345fd48c1f0a3d901a9d",
-  "admin/app.js": "554ef9511b67713efe2dee056bece80691645687bb8c859f5dbfd4ba178e4a62",
+  "admin/app.js": "01c25c8828c15bdbcfa88ce838e3681c12eaf460f925b3c3785c8d65725ff60a",
   "admin/config.yml": "33941f0c89d066c010d2dc0fc3fd56b6d74976d601ade541607dbb91c2812116",
-  "admin/index.html": "5fe6803c0afa007b94e5ef64b1cdf0def8a5890f27a1a68fe1361893c4898c30",
+  "admin/index.html": "ba1b8c2deace3d1f3199b15da1cdbfa1c2cff59f3680618dc7bea1568ce88459",
   "admin/join.html": "9fa033369d8e3ccc8d0bdca6d2c4fee298230c51e8a019ea5e085515057b484b",
   "admin/leads.html": "6feb75e0ee3881254dd6e8695b3965f2e1111551476d8126302f39b4a74868be",
   "blog/blog-kompensacionnye-kvartiry.html": "19bd77970b761a401a1fce4f95573bbc3b2016d531a70a4ae995e69b600c1fdb",
@@ -726,8 +726,8 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "8571bbcd677af1024035be0ade86e1af4603716dff4a7fe638e638bc6038b4f1",
-  "sw.js": "250c662d219f92fb6a833fa42f827a6962372e455b505ee627062b06cb9ad39f",
+  "sw.js": "0c0ff8c3b82d1c657ec6199e7812c069af434635b32a20ab3ad7dea2eb0d2016",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "3e8f3491374d2389c7d575daa49c6633cea8efae92d3e4f196293e58e16dda0f"
+ "signature": "bd28c0b769d44fe64086757ad2febf34e7742a8c65ed885e3b67654a8b51eb83"
 }
