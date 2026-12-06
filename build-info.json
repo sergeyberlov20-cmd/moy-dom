@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-06T23:21:11.531Z",
- "version": "v07014166",
+ "builtAt": "2026-12-06T23:23:42.622Z",
+ "version": "v19a561b6",
  "files": 727,
- "hash": "9a59770e8717484b253639cdce1ebb79c17e44ee12d862fc50a650bdfa7e2eb5",
+ "hash": "27aeecfa174f8afcd8e787d9d50302b8706ec3ed8c5083b46275cfc31fe38eaf",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -37,7 +37,7 @@
   "docs/HANDOVER.md": "ccbe4ffcfbc03f18a53e667c8f5ab512a676fc0250ce073e3ca5d6cf9b66ceab",
   "docs/OVERVIEW.md": "5d8264204e41b42c1e4a3549e012a494c131b59ecf323241fd8889e6bfc7f7ce",
   "docs/README-BUILD.md": "9e6387acfd51200ee98fc1ea070cff2d2ae411a6935a3eb27c3ecd349819a360",
-  "docs/TEAM-PHOTOS.md": "923be5941f0b3f11e651789a9777b28a0ec7cfcd8552cd720d8c1b48a3404e8e",
+  "docs/TEAM-PHOTOS.md": "639975f8b0feebcc9373b0d1e5c3cdbc68c58bacb468e1e5640c12b4d3096bde",
   "favorites.html": "afeb1f8bbb212609d04be39109c54ed1fb8d65d17e4ecdb046a89f043c828890",
   "fonts/inter-var-cyrillic-ext.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
   "fonts/inter-var-cyrillic.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
@@ -730,8 +730,8 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "9fe7007ca5bb30aa1cf610a83cc2b33980e322300e2405a30a36076bf5eeeb0b",
-  "sw.js": "07df0ad17a02538f01b642f6e370e3c0fb82c8f54be1586a392873022692da59",
+  "sw.js": "4eb8bc9b7aab1f03f90978bcb363328b124ae897ab2e6367659ef87364337ec0",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "ad2bdae97f600eea46583511a105710fdbd20c2c1b4fb226f83a76aba2dd1970"
+ "signature": "70adc3bd6643eabf1cdfbc0c1dcdce9c53aed18edc8f52a85f3ee44653675ea8"
 }
