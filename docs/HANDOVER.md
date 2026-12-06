@@ -31,7 +31,7 @@ C:\Users\nice\Desktop\moy-dom\
    Внутри важное:
    - `tools/build.js` — сборщик, `tools/key.txt` — **ключ подписи сборки** (без него нельзя проверить подлинность сборки);
    - `_gen/` — парсер Telegram и служебные скрипты (работают только на ПК);
-   - `docs/` — эта инструкция, `OVERVIEW.md`, `address-policy.md`, `README-BUILD.md`;
+   - `docs/` — эта инструкция, `OVERVIEW.md`, `TEAM-PHOTOS.md`, `address-policy.md`, `README-BUILD.md`;
    - `worker/` — код воркера, `wrangler.toml`, `deploy.ps1`.
 2. **Репозиторий** (или его архив) и настройки GitHub Pages.
 3. **Список секретов** (без самих значений): `BOT_TOKEN`, `WEBHOOK_SECRET`, `GITHUB_TOKEN` — лежат в Cloudflare (в коде их нет).
