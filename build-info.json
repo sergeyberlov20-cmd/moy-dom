@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-07T07:41:57.915Z",
- "version": "v6151dc49",
+ "builtAt": "2026-12-07T07:49:50.642Z",
+ "version": "vec4d5cfb",
  "files": 727,
- "hash": "75e31d7821ff30dc8cc169328830d989e2c9211e291f1def8c73d6f8544f6c12",
+ "hash": "af2ed4852d6f6500336d719dba639fede7c424f2981c21c5a3ef02cf4864c307",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -31,7 +31,7 @@
   "CNAME": "1bad9674717ec23875628fd389dcf282cf277fe9d185915d7a6109d4b79d7dba",
   "contacts.html": "5d803eee03bcff826f12ceb2e3e19664f00605085ae2530874354ab2d7f2dbb2",
   "css/fonts.css": "4a117b8c8ace94d83a10790a632b9109a5b39bdf7c9d6d20c4e4298f7125285e",
-  "css/style.css": "ad0954c3510fee0ab9a619c25b17e2aebaf89ad8d7d4eefbc05844859fa1d46a",
+  "css/style.css": "18436941feacc286119fb8cec8b3ef07ec478959465b2e357e6c49797d1b0a3c",
   "docs/address-policy.md": "b6e0a2f8e734f0dd762f55aada80617a37d65ad8b976ed3c0ff202ddf22a0f0f",
   "docs/ADMIN-GUIDE.md": "d0e65fd29dd77cda29fb527bd7f48c3be0e22dfea8baac431eaff9d112969175",
   "docs/HANDOVER.md": "ccbe4ffcfbc03f18a53e667c8f5ab512a676fc0250ce073e3ca5d6cf9b66ceab",
@@ -730,8 +730,8 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "9fe7007ca5bb30aa1cf610a83cc2b33980e322300e2405a30a36076bf5eeeb0b",
-  "sw.js": "57871213cc35d6090a7bd300bc200a03985d55c00bc9ffb60ef99fbc1be13318",
+  "sw.js": "0bcd5c501a40050b98f274b4d4c60ceaf9beab77bfea87b4569c286ad3ad86d8",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "b6992b722e7eef056755b9d66e400cb887038544f8c3ac857923302392c65b49"
+ "signature": "4e27731e8ecefc6489ffefaad637ae5fae62d362938eb2fb4b6683f349407e68"
 }
