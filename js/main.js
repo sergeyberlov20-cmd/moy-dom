@@ -9,7 +9,7 @@ const _priceFormatter=new Intl.NumberFormat("ru-RU");window.formatPrice=function
     </div>`:'';return`
     <article class="card">
       <div class="card-img-wrapper" data-images='${JSON.stringify(safeImages)}'>
-        <img src="${thumbPath(safeMainImage)}" srcset="${thumbPath(safeMainImage)} 640w, ${safeMainImage} 1200w" sizes="(max-width: 600px) 92vw, 360px" class="card-img" width="320" height="240" loading="lazy" decoding="async" alt="${o.title}">
+        <a class="card-img-link" href="objects/${o.id}.html" aria-label="Открыть объект: ${o.title}"><img src="${thumbPath(safeMainImage)}" srcset="${thumbPath(safeMainImage)} 640w, ${safeMainImage} 1200w" sizes="(max-width: 600px) 92vw, 360px" class="card-img" width="320" height="240" loading="lazy" decoding="async" alt="${o.title}"></a>
         ${badgeHtml}
         <button class="favorite-btn ${isFav}" aria-label="В избранное" onclick="event.preventDefault(); event.stopPropagation(); toggleFavorite(${o.id}, this)">
           <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
