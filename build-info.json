@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-07T07:49:50.642Z",
- "version": "vec4d5cfb",
+ "builtAt": "2026-12-07T07:53:29.946Z",
+ "version": "va5db5257",
  "files": 727,
- "hash": "af2ed4852d6f6500336d719dba639fede7c424f2981c21c5a3ef02cf4864c307",
+ "hash": "6b9545eb63d47d4fa25158493d65d567887f9d2c52c3fee67daebf8d4dead382",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "0b121df8f838f867a2ba33090519be6cad1b26283af4f73f90d732ff0ef62731",
@@ -27,7 +27,7 @@
   "blog/blog-tg-3568.html": "29d364deb80a38ffb11c0b0f0d945058d8cb024e3bda6f5e32a1e0c9598a0253",
   "blog/blog-vosstanovlenie.html": "6d67ed6fc002be206a16094b2b66269075d6ed6b809e509ffab9dcefe65acfd5",
   "blog/index.html": "7145e164760974d9465bd6c75b6a220a15efa8c29c0e7dfd7516ae9f908aef3a",
-  "catalog.html": "52c811e13358a7c9f7cf37b234d690f67035ac39194968f5a315cce97a646acc",
+  "catalog.html": "baa3204886ab46f7e5ff5eb55912a57f77b30e10ba7054e79b1abb60d07a46f0",
   "CNAME": "1bad9674717ec23875628fd389dcf282cf277fe9d185915d7a6109d4b79d7dba",
   "contacts.html": "5d803eee03bcff826f12ceb2e3e19664f00605085ae2530874354ab2d7f2dbb2",
   "css/fonts.css": "4a117b8c8ace94d83a10790a632b9109a5b39bdf7c9d6d20c4e4298f7125285e",
@@ -730,8 +730,8 @@
   "services/uslugi-8.html": "b64e82e1967590c6ab4c7195635b7cb5dfbce5392b9a4144971325b6825b0124",
   "services/uslugi-9.html": "016b2f5100da09c5463cec386da9d5cf7f7eb5ff1feb9e9b04ae7f1e2d8e4e92",
   "sitemap.xml": "9fe7007ca5bb30aa1cf610a83cc2b33980e322300e2405a30a36076bf5eeeb0b",
-  "sw.js": "0bcd5c501a40050b98f274b4d4c60ceaf9beab77bfea87b4569c286ad3ad86d8",
+  "sw.js": "3cc70262125312e27132257c3b76e6e5d5dab547949e260a9eebf3bfe13fc759",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "4e27731e8ecefc6489ffefaad637ae5fae62d362938eb2fb4b6683f349407e68"
+ "signature": "cb687caae6aa06859b937e14116c8215db5d22a06b52ed5c114924aecc42931c"
 }
