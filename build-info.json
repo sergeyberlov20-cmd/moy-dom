@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-09T17:24:42.239Z",
- "version": "v003230ea",
+ "builtAt": "2026-12-09T17:26:53.883Z",
+ "version": "v5710cc1c",
  "files": 727,
- "hash": "a244ad7a327f8ff65d045de2caf45b53b6859b9b74d8d7eae717bd529ef0c75e",
+ "hash": "5494f79975fb0c7a44b32624fd00be7036f5b2e2f9276fd2be24ac1a369a3a05",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "5b2dbe2dcf4c1116b07cc40c10a7461f7033b9c1c4ede4b8b4a3a603a7534ad0",
@@ -31,7 +31,7 @@
   "CNAME": "1bad9674717ec23875628fd389dcf282cf277fe9d185915d7a6109d4b79d7dba",
   "contacts.html": "d1ea9ffd290f7443ab6bfd23f8d71eb31bac9f9f01db5b78a5598c5c7c2d7910",
   "css/fonts.css": "4a117b8c8ace94d83a10790a632b9109a5b39bdf7c9d6d20c4e4298f7125285e",
-  "css/style.css": "5bd60bbb5131d086f0042879f9623c8b16a5713c04ffee9225eadc05ee4853be",
+  "css/style.css": "1f5f4c75f7399b84846abe237c8a1280791effea3abff1af09bf107b8df6e7fc",
   "docs/address-policy.md": "b6e0a2f8e734f0dd762f55aada80617a37d65ad8b976ed3c0ff202ddf22a0f0f",
   "docs/ADMIN-GUIDE.md": "d0e65fd29dd77cda29fb527bd7f48c3be0e22dfea8baac431eaff9d112969175",
   "docs/HANDOVER.md": "ccbe4ffcfbc03f18a53e667c8f5ab512a676fc0250ce073e3ca5d6cf9b66ceab",
@@ -630,7 +630,7 @@
   "images/thumb/partners/8.webp": "0499b26e10399ae8c6c3062a0e21e685c410a9d3a179e386eadc5bdb4acecbbf",
   "images/thumb/partners/9.webp": "39499a10f385498193dcb90557f30a7cbdd195846635c7195440005194daee7e",
   "images/vk-logo.png": "25dfe61842345c39cb13beeee5b921cfe1c16b5f774067416728f8046c56f925",
-  "index.html": "f77b0a54cdb2f3000c3612713eadb4298b29cc861e39c717c890ddebb153e6a4",
+  "index.html": "54555cd6c17ccc9b31b48758708a8d0ee60ba9c6b2acb42f97783c6d495fe2e0",
   "ipoteka/index.html": "f65dcf5670bbb14fcc23519170b31ac1c71acfb67041d008548176d6a0e77f80",
   "js/address.js": "134c6c95c0a4b6f559a75f4da2ddf641632ef27ace9bf0e9c05da799bfcaf544",
   "js/api.js": "642b7484032a124ad75d6d84d4d0db698d8a7598d35bab2be51c16052e1fa201",
@@ -730,8 +730,8 @@
   "services/uslugi-8.html": "78d65526b9de0597ef4d50b38990fbc23c1cf0b634742452e44e7a59727549b5",
   "services/uslugi-9.html": "90a9a337318a1151a9ad365d871f3fe6b175e08a0a0d418c6f229113ea77086a",
   "sitemap.xml": "9fe7007ca5bb30aa1cf610a83cc2b33980e322300e2405a30a36076bf5eeeb0b",
-  "sw.js": "9e11d295f896e6c1148fcc81332c4b140a5f5e3dea36ed4c73b2b548b17ed07c",
+  "sw.js": "d78ae866fafff4df32cfac13976ed3afd344ad4a5dd1dc92b4c734e2562ae7ac",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "1652c0e15197d505217c45f7ae8fa30aa77833c7a6e36202cfbf7800b8731e3e"
+ "signature": "d86355a1c4ee0a007892ac74067e9fcbb2615a8668fc3aaa05c73f1f9bb1b1c9"
 }
