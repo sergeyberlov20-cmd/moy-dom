@@ -1,9 +1,9 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-10T13:25:37.484Z",
- "version": "v9fa454f5",
+ "builtAt": "2026-12-10T13:30:30.594Z",
+ "version": "v9fbe755c",
  "files": 727,
- "hash": "5388d3d17839b41452dbba9cccef4ac374bb7f2361e6bfca98201df19396d5e8",
+ "hash": "9152ec3234808461fd1b7cb299865634e285deee2c29b5d1823ce27c942f523d",
  "hashes": {
   ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "404.html": "5b2dbe2dcf4c1116b07cc40c10a7461f7033b9c1c4ede4b8b4a3a603a7534ad0",
@@ -34,7 +34,7 @@
   "css/style.css": "71446123d0f472d83828fa977f44b5cafbad417a54af564169a3343699272a42",
   "docs/address-policy.md": "b6e0a2f8e734f0dd762f55aada80617a37d65ad8b976ed3c0ff202ddf22a0f0f",
   "docs/ADMIN-GUIDE.md": "d0e65fd29dd77cda29fb527bd7f48c3be0e22dfea8baac431eaff9d112969175",
-  "docs/HANDOVER.md": "10cd9556a167fed9417f4eaa2dd5c0696ffd4596cd960436a52b22665253e34a",
+  "docs/HANDOVER.md": "7a5d675a6ec1ff3a76723c3a4817df9a03ec663cdc62ed4efb3958f38634d7eb",
   "docs/OVERVIEW.md": "5d8264204e41b42c1e4a3549e012a494c131b59ecf323241fd8889e6bfc7f7ce",
   "docs/README-BUILD.md": "58506f20a461f8542bee28ca5ad73761fa968dafe4040209eb33b21412f97ca8",
   "docs/TEAM-PHOTOS.md": "8f82272d2f2fa7be95788e8bdcef67442bfed70c16ce11990a86697ad38cbff7",
@@ -730,8 +730,8 @@
   "services/uslugi-8.html": "78d65526b9de0597ef4d50b38990fbc23c1cf0b634742452e44e7a59727549b5",
   "services/uslugi-9.html": "90a9a337318a1151a9ad365d871f3fe6b175e08a0a0d418c6f229113ea77086a",
   "sitemap.xml": "9fe7007ca5bb30aa1cf610a83cc2b33980e322300e2405a30a36076bf5eeeb0b",
-  "sw.js": "d76268771f5586f5b9981388d494bb921883b774afe1e1199ede69f650ffae68",
+  "sw.js": "22e5f6e68e5d965dcf604ca4e3bd6875ea0aa0c40250b5fe135877898bedb8df",
   "yandex_578a34d4fb2453a1.html": "f8113a3551274d2b48aaf71f50bbd5a6da05b8fdf8c031a7b7491ea3046fbae3"
  },
- "signature": "ad9fbefdb79f03422662f4b5baea9bae9035aa32c93bd8385b28fb20ea4d6487"
+ "signature": "e1fcb2e85c5d617ae6f93fefa0a57536568f7812ff04fc332135c67ce5fb5626"
 }

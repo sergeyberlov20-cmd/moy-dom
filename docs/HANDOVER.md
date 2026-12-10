@@ -31,6 +31,7 @@ C:\Users\nice\Desktop\moy-dom\
 1. **Папку исходников** `C:\Users\nice\Desktop\moy-dom\src` (без `worker\node_modules` — ставится заново).
    Внутри важное:
    - `tools/build.js` — сборщик, `tools/key.txt` — **ключ подписи сборки** (без него нельзя проверить подлинность сборки);
+   - ссылку на `admin/app.js` сборщик сам помечает хешем (`app.js?v=...`): правки админки сразу видны, кэш браузера не мешает;
    - `_gen/` — служебные скрипты сборки контента (работают только на ПК); парсер Telegram
      вынесен из проекта в отдельную папку `moy-dom\parser`;
    - `docs/` — эта инструкция, `OVERVIEW.md`, `TEAM-PHOTOS.md`, `address-policy.md`, `README-BUILD.md`;
