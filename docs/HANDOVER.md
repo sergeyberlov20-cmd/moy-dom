@@ -6,7 +6,8 @@
 
 ```
 C:\Users\nice\Desktop\moy-dom\
-├─ src\      исходники: HTML/CSS/JS, сборщик (tools\), парсер (_gen\), воркер
+├─ src\      исходники: HTML/CSS/JS, сборщик (tools\), воркер
+├─ parser\   парсер Telegram-канала — эксперимент, в публикацию не входит
 ├─ site\     опубликованный сайт — это git-репозиторий (его и пушим на GitHub)
 └─ photos\   архив фото объектов, которых нет в репозитории
 ```
@@ -30,7 +31,8 @@ C:\Users\nice\Desktop\moy-dom\
 1. **Папку исходников** `C:\Users\nice\Desktop\moy-dom\src` (без `worker\node_modules` — ставится заново).
    Внутри важное:
    - `tools/build.js` — сборщик, `tools/key.txt` — **ключ подписи сборки** (без него нельзя проверить подлинность сборки);
-   - `_gen/` — парсер Telegram и служебные скрипты (работают только на ПК);
+   - `_gen/` — служебные скрипты сборки контента (работают только на ПК); парсер Telegram
+     вынесен из проекта в отдельную папку `moy-dom\parser`;
    - `docs/` — эта инструкция, `OVERVIEW.md`, `TEAM-PHOTOS.md`, `address-policy.md`, `README-BUILD.md`;
    - `worker/` — код воркера, `wrangler.toml`, `deploy.ps1`.
 2. **Репозиторий** (или его архив) и настройки GitHub Pages.
@@ -93,7 +95,7 @@ npx wrangler d1 export moydom --remote --output=moydom-backup.sql
 - [ ] форма на `/contacts.html` → заявка приходит в бота
 - [ ] отзывы на сайте отправляются и появляются
 - [ ] `python -m http.server` в папке сайта — страницы открываются локально
-- [ ] парсер: `node _gen\tgparse.js` находит новые посты
+- [ ] парсер: не используется — вынесен в `moy-dom\parser` (в воркере и в базе его нет)
 
 ## Осторожно
 

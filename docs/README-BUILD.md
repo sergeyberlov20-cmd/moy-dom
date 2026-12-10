@@ -4,15 +4,14 @@
 
 | Скрипт | Что делает |
 |---|---|
-| `_gen/tgparse.js` | парсит публичный канал Telegram → `_gen/tg-out` + `_gen/tg-images` |
-| `_gen/tgpublish.js` | раскладывает посты/объекты из парсера (блог, очередь) |
-| `_gen/tgobjects.js` | публикует объекты из очереди в каталог (страницы + `js/data.json`) |
 | `_gen/cleancontent.js` | чистка эмодзи и единое оформление текста (объекты, блог, статичные страницы) |
 | `_gen/mapfix.js` | метки на картах: квартира → дом, дом/участок → улица |
 | `_gen/dedup.js` | поиск и удаление точных дублей объектов |
 | `_gen/cleanup.js` | уборка: неиспользуемые картинки и legacy-страницы → `_gen/_unused-images`, `_gen/_archive` |
 
-**Парсер работает только на ПК.** В Cloudflare Worker (`worker/src`) кода парсинга канала нет —
-там только API, админка и бот.
+**Парсер вынесен из проекта (10.12.2026).** Скрипты Telegram-канала (`tgparse.js`, `tgpublish.js`,
+`tgobjects.js`, `tgqueue.js`) и их данные лежат в `C:\Users\nice\Desktop\moy-dom\parser` — вне сборки
+и вне публикации. В Cloudflare Worker (`worker/src`) кода парсинга канала нет: таблица `tg_queue`
+и маршрут `/api/tg/queue` удалены.
 
 ## Откат
