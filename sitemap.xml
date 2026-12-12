@@ -2,472 +2,477 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dom-mc.ru/</loc>
-    <lastmod>2026-12-10T15:53:32+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/about/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/catalog/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:07:46+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/contacts/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/ipoteka/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/podbor/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/rayony/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/reviews/</loc>
-    <lastmod>2026-12-10T14:40:58+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dom-mc.ru/topilo/</loc>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/1/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/10/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/11/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/12/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/13/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/14/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/15/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/16/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/17/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/18/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/19/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/2/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/20/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/21/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/22/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/23/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/24/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/25/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/26/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/27/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/28/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/29/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/3/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/30/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/31/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/32/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/33/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/34/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/35/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/36/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/37/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/38/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/4/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/40/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/41/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/42/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/43/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/44/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/47/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/48/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/49/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/5/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/50/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/52/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/53/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/54/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/55/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/56/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/57/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/58/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/59/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/6/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/60/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/61/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/7/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/8/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/objects/9/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:25+00:00</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-kompensacionnye-kvartiry/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-nasledstvo/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-ocenka-kvartiry/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-podgotovka-k-prodazhe/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3434/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3442/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3454/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3529/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3530/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3547/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-tg-3568/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/blog/blog-vosstanovlenie/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/favorites/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/privacy/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/rayony/ilichevsky/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/rayony/oblast/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/rayony/ordzhonikidzevsky/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/rayony/primorsky/</loc>
-    <lastmod>2026-12-10T14:10:00+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-1/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:19+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-2/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-3/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-4/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-5/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-6/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-7/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-8/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dom-mc.ru/services/uslugi-9/</loc>
-    <lastmod>2026-12-10T15:30:18+00:00</lastmod>
+    <lastmod>2026-12-12T16:05:05+00:00</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
