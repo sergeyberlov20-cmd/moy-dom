@@ -1,6 +1,6 @@
 {
  "site": "dom-mc.ru",
- "builtAt": "2026-12-10T15:53:49.830Z",
+ "builtAt": "2026-12-12T13:30:21.460Z",
  "version": "v432696cd",
  "files": 817,
  "hash": "42f92ce76b9c6707622f0a6edace7fe842f1d35fb8886366dd8664b8d46eda86",
@@ -823,5 +823,5 @@
   "services/uslugi-8/index.html": "33ca882204e897552f1b4f2ff4fd7070a0cb8479d7e7285508384ce825538863",
   "services/uslugi-9/index.html": "6cda155edb77c6907e567ee864be9fab66aaa6b63d10a4c9b9fe46a69df2b919"
  },
- "signature": "eee04e5f97ae8086971315e297a489c13746f8141c148d65d0f337491a26eb98"
+ "signature": "ba61b7fb12fd28fdc2e51ec59a8c77061e074160c445164e0b156c4d649db70b"
 }
