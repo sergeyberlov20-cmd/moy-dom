@@ -1,11 +1,11 @@
-/* Отзывы с Яндекс.Карт — обновлено 15 декабря 2026 */
+/* Отзывы с Яндекс.Карт — обновлено 19 декабря 2026 */
 window.REVIEWS_META = {
   "rating": 5,
   "reviews": 57,
-  "ratingsCount": 57,
+  "ratingsCount": 65,
   "url": "https://yandex.ru/maps/org/moy_dom/98286514548/reviews/",
   "orgUrl": "https://yandex.ru/maps/org/moy_dom/98286514548/",
-  "updated": "15 декабря 2026"
+  "updated": "19 декабря 2026"
 };
 
 window.REVIEWS = [
